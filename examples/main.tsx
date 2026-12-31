@@ -15,7 +15,7 @@ import "../src/styles.css";
 import "./demo.css";
 
 const FRAMES: FrameVariant[] = ["corners", "octagon", "lines"];
-const TONES: Tone[] = ["info", "arcane", "reward", "success", "danger"];
+const TONES: Tone[] = ["info", "reward", "success", "danger"];
 const BUTTONS: ButtonVariant[] = ["primary", "outline", "ghost", "danger"];
 const SIZES: ButtonSize[] = ["sm", "md", "lg"];
 const PERIODS = ["Day", "Week", "Month", "Year"] as const;
@@ -91,6 +91,15 @@ function Demo() {
             ))}
             <Button disabled>disabled</Button>
           </div>
+          {(["primary", "outline"] as const).map((variant) => (
+            <div key={variant} className="toolbar">
+              {TONES.map((tone) => (
+                <Button key={tone} variant={variant} tone={tone}>
+                  {variant} {tone}
+                </Button>
+              ))}
+            </div>
+          ))}
           <div className="toolbar">
             {SIZES.map((size) => (
               <Button key={size} size={size}>

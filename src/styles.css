@@ -14,7 +14,6 @@
   --sys-line: oklch(0.28 0 0);
   --sys-line-strong: oklch(0.62 0 0);
   --sys-tone-info: #fff;
-  --sys-tone-arcane: oklch(0.72 0.16 300);
   --sys-tone-reward: oklch(0.83 0.14 88);
   --sys-tone-success: oklch(0.8 0.15 158);
   --sys-tone-danger: oklch(0.7 0.18 22);
@@ -28,9 +27,8 @@
   --sys-line: oklch(0.88 0 0);
   --sys-line-strong: oklch(0.55 0 0);
   --sys-tone-info: #000;
-  --sys-tone-arcane: oklch(0.5 0.2 300);
-  --sys-tone-reward: oklch(0.52 0.11 75);
-  --sys-tone-success: oklch(0.5 0.12 155);
+  --sys-tone-reward: oklch(0.48 0.1 75);
+  --sys-tone-success: oklch(0.47 0.115 155);
   --sys-tone-danger: oklch(0.5 0.19 25);
   --sys-glow: none;
   --sys-fill: 6%;
@@ -42,7 +40,6 @@
   --sys-line: oklch(0.6 0.1 255 / 0.16);
   --sys-line-strong: oklch(0.66 0.03 250);
   --sys-tone-info: oklch(0.85 0.14 205);
-  --sys-tone-arcane: oklch(0.68 0.2 295);
   --sys-tone-reward: oklch(0.83 0.14 88);
   --sys-tone-success: oklch(0.8 0.15 158);
   --sys-tone-danger: oklch(0.7 0.18 22);
@@ -75,9 +72,6 @@
 
 .sys-tone-info {
   --sys-tone: var(--sys-tone-info);
-}
-.sys-tone-arcane {
-  --sys-tone: var(--sys-tone-arcane);
 }
 .sys-tone-reward {
   --sys-tone: var(--sys-tone-reward);

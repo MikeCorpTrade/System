@@ -2,6 +2,8 @@ import { expect, test, type Page } from "@playwright/test";
 
 const THEMES = ["neon", "dark", "light"] as const;
 const LOOKS = ["primary", "outline", "ghost", "danger"] as const;
+const TONES = ["info", "reward", "success", "danger"] as const;
+const COLOURS = TONES.flatMap((tone) => [`primary ${tone}`, `outline ${tone}`]);
 const button = (page: Page, name: string) =>
   page.getByTestId("buttons").getByRole("button", { name, exact: true });
 
@@ -36,7 +38,7 @@ test("labels are readable in every theme, also under the pointer", async ({ page
   await page.goto("/");
   for (const theme of THEMES) {
     await page.getByLabel("Theme").selectOption(theme);
-    for (const look of LOOKS) {
+    for (const look of [...LOOKS, ...COLOURS]) {
       await page.mouse.move(0, 0);
       expect(await contrast(page, look), `${theme} ${look}`).toBeGreaterThanOrEqual(4.5);
       await button(page, look).hover();

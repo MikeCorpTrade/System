@@ -37,7 +37,7 @@ import "@mikecorptrade/system/styles.css";
 
 export function Page() {
   return (
-    <Frame variant="corners" tone="arcane" animate>
+    <Frame variant="corners" tone="reward" animate>
       Content
     </Frame>
   );
@@ -58,7 +58,7 @@ It adds no padding. A frame lower than about 80 px needs a smaller `--sys-corner
 | Prop      | Values                                                                        | Default   |
 | --------- | ----------------------------------------------------------------------------- | --------- |
 | `variant` | `corners`, `octagon`, `lines`                                                 | `corners` |
-| `tone`    | `info`, `arcane`, `reward`, `success`, `danger`                               | `info`    |
+| `tone`    | `info`, `reward`, `success`, `danger`                                         | `info`    |
 | `fill`    | Puts the content on a tint of the border colour                               | `false`   |
 | `animate` | `true` draws the frame once, when it mounts; `page` also fades its content in | `false`   |
 | `as`      | `div`, `section`, `article`, `aside`                                          | `div`     |
