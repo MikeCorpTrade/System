@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { Frame, type FrameVariant } from "./frame.tsx";
 
 const VARIANTS: [FrameVariant, number][] = [
-  ["corners", 4],
+  ["corners", 8],
   ["octagon", 8],
   ["lines", 6],
 ];
@@ -37,6 +37,29 @@ describe("Frame", () => {
     expect(container.firstChild).toHaveClass("sys-frame-animate");
   });
 
+  it("fills on request, on every shape", () => {
+    const { container, rerender } = render(<Frame>x</Frame>);
+    expect(container.querySelector(".sys-frame-fill")).toBeNull();
+    for (const [variant, parts] of VARIANTS) {
+      rerender(
+        <Frame variant={variant} fill>
+          x
+        </Frame>,
+      );
+      expect(art(container)).toHaveLength(parts + 1);
+      expect(container.querySelectorAll(".sys-frame-fill-octagon")).toHaveLength(
+        variant === "octagon" ? 1 : 0,
+      );
+    }
+  });
+
+  it("marks a page entrance", () => {
+    const { container, rerender } = render(<Frame animate>x</Frame>);
+    expect(container.firstChild).not.toHaveClass("sys-frame-page");
+    rerender(<Frame animate="page">x</Frame>);
+    expect(container.firstChild).toHaveClass("sys-frame-animate", "sys-frame-page");
+  });
+
   it("forwards tag, tone, class, attributes and ref", () => {
     const ref = createRef<HTMLElement>();
     render(
@@ -62,7 +85,7 @@ describe("Frame", () => {
       const { container, rerender, unmount } = render(ui(0));
       const before = art(container)[0];
       rerender(ui(1));
-      expect(art(container)).toHaveLength(4);
+      expect(art(container)).toHaveLength(8);
       expect(art(container)[0]).not.toBe(before);
       unmount();
       expect(container).toBeEmptyDOMElement();

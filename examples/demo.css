@@ -63,3 +63,17 @@ select:focus-visible {
 .low {
   --sys-corner: 18px;
 }
+
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+}
+[aria-current="page"] {
+  outline: 1px solid var(--sys-tone-info);
+}
+.screen {
+  min-height: 200px;
+  margin-top: 16px;
+}
