@@ -13,6 +13,20 @@
 7. **This repository is meant to be public**: no secret, no personal data, no code from a private project.
    No sound, font or image without verified rights.
 
+## Branches
+
+| Branch      | Role                                                            |
+| ----------- | --------------------------------------------------------------- |
+| `main`      | Stable and protected. It only receives `develop`                |
+| `develop`   | Development. It only receives `feature/*`                       |
+| `feature/*` | One change each, created from `develop` and tested by the owner |
+
+1. Create `feature/<name>` from an up-to-date `develop` and push it.
+2. Once CI is green and the owner has tested it, merge it into `develop`.
+3. Once CI is green on `develop`, and with the owner's approval, merge `develop` into `main`.
+
+History is never rewritten: no force-push on any branch.
+
 ## Checks
 
 ```bash
@@ -26,4 +40,4 @@ bun run test:e2e
 ## Release
 
 Set the version in `package.json` and move the changelog entries under it. After the owner's approval,
-push the tag `v<version>`: the release workflow checks it and attaches the package archive to a GitHub release.
+push the tag `v<version>` on `main`: the release workflow checks it and attaches the package archive to a GitHub release.
