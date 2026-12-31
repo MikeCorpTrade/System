@@ -31,7 +31,7 @@
   --sys-tone-arcane: oklch(0.5 0.2 300);
   --sys-tone-reward: oklch(0.52 0.11 75);
   --sys-tone-success: oklch(0.5 0.12 155);
-  --sys-tone-danger: oklch(0.53 0.2 25);
+  --sys-tone-danger: oklch(0.5 0.19 25);
   --sys-glow: none;
   --sys-fill: 6%;
 }
@@ -273,6 +273,163 @@
   }
   .sys-frame-page > :not(.sys-frame-art) {
     animation: sys-fade var(--sys-base) ease-out calc(var(--sys-wait) + var(--sys-base)) backwards;
+  }
+}
+
+/* Shared focus ring. */
+:is(.sys-button, .sys-tab, .sys-tab-panel):focus-visible {
+  outline: 2px solid var(--sys-tone);
+  outline-offset: 2px;
+}
+
+/* Button: one element, so that a link can take the same look. ::before draws the corners or the fill. */
+.sys-button {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  margin: 0;
+  border: var(--sys-stroke) solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sys-tone);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sys-button::before {
+  position: absolute;
+  inset: calc(var(--sys-stroke) * -1);
+  z-index: -1;
+  color: var(--sys-tone);
+  pointer-events: none;
+}
+.sys-button-sm {
+  min-height: 32px;
+  padding: 4px 12px;
+  font-size: 0.875rem;
+}
+.sys-button-md {
+  min-height: 44px;
+  padding: 8px 20px;
+}
+.sys-button-lg {
+  min-height: 52px;
+  padding: 10px 28px;
+  font-size: 1.125rem;
+}
+.sys-button-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+.sys-button-glyph {
+  display: grid;
+  place-items: center;
+}
+
+.sys-button-primary {
+  color: var(--sys-surface);
+}
+.sys-button-primary::before {
+  content: "";
+  background: currentColor;
+}
+.sys-button:is(.sys-button-outline, .sys-button-danger) {
+  border-color: color-mix(in oklab, var(--sys-tone) 60%, var(--sys-surface));
+}
+.sys-button:is(.sys-button-outline, .sys-button-danger)::before {
+  content: "";
+  border: var(--sys-corner-stroke) solid currentColor;
+  /* Only an 8 px square of the border shows at each corner. */
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 8px 8px no-repeat,
+    linear-gradient(#000 0 0) 100% 0 / 8px 8px no-repeat,
+    linear-gradient(#000 0 0) 100% 100% / 8px 8px no-repeat,
+    linear-gradient(#000 0 0) 0 100% / 8px 8px no-repeat;
+}
+
+.sys-button:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.sys-button:not(:disabled, [aria-disabled="true"], .sys-button-primary):is(:hover, :active) {
+  background: color-mix(in oklab, var(--sys-tone) var(--sys-fill), transparent);
+}
+.sys-button-primary:not(:disabled, [aria-disabled="true"]):is(:hover, :active)::before {
+  color: color-mix(in oklab, var(--sys-tone) 88%, var(--sys-surface));
+}
+.sys-button:not(:disabled, [aria-disabled="true"], .sys-button-primary):is(:hover, :focus-visible),
+.sys-button-primary:not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible)::before {
+  filter: var(--sys-glow);
+}
+
+/* Tabs: the list scrolls on its own when it is too wide, never the page. */
+.sys-tab-list {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: var(--sys-stroke) solid var(--sys-line);
+}
+.sys-tab {
+  flex: none;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 20px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sys-text-muted);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+/* The scrolling list would clip an outer ring. */
+.sys-tab:focus-visible {
+  outline-offset: -4px;
+}
+.sys-tab:hover:not(:disabled) {
+  color: var(--sys-text);
+}
+.sys-tab[aria-selected="true"] {
+  border-bottom-color: var(--sys-tone);
+  color: var(--sys-text);
+}
+.sys-tab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.sys-tab-panel {
+  padding-block: var(--sys-pad-md);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sys-button,
+  .sys-tab {
+    transition:
+      background-color var(--sys-fast),
+      color var(--sys-fast);
+  }
+}
+
+@media (forced-colors: active) {
+  .sys-button {
+    border-color: ButtonText;
+  }
+  .sys-tab {
+    border-bottom-color: Canvas;
+  }
+  .sys-tab[aria-selected="true"] {
+    border-bottom-color: Highlight;
   }
 }
 

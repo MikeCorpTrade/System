@@ -94,6 +94,7 @@ test("the border never blocks the content", async ({ page }) => {
   const link = page.getByTestId("corners").getByRole("link");
   await link.click();
   await expect(page).toHaveURL(/#top$/);
+  await page.getByTestId("corners").scrollIntoViewIfNeeded();
   const box = await page.getByTestId("corners").boundingBox();
   if (!box) throw new Error("no frame");
   const hit = await page.evaluate(
