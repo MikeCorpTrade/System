@@ -63,3 +63,29 @@ select:focus-visible {
 .low {
   --sys-corner: 18px;
 }
+
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+}
+[aria-current="page"] {
+  outline: 1px solid var(--sys-tone-info);
+}
+.screen {
+  min-height: 200px;
+  margin-top: 16px;
+}
+
+/* For comparison only: the reference project hides the page for 600 ms before the entrance. */
+@media (prefers-reduced-motion: no-preference) {
+  .screen.paused > .sys-frame-art > *,
+  .screen.paused > .sys-frame-art > * > * {
+    animation-delay: 600ms;
+    animation-fill-mode: backwards;
+  }
+  .screen.paused > :not(.sys-frame-art) {
+    animation-delay: 850ms;
+  }
+}

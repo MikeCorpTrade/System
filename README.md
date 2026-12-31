@@ -55,14 +55,24 @@ With Tailwind CSS 4, import the styles in a layer so that utilities can override
 Decorative border around a key block. It is hidden from assistive technology and never catches clicks.
 It adds no padding. A frame lower than about 80 px needs a smaller `--sys-corner`.
 
-| Prop      | Values                                          | Default   |
-| --------- | ----------------------------------------------- | --------- |
-| `variant` | `corners`, `octagon`, `lines`                   | `corners` |
-| `tone`    | `info`, `arcane`, `reward`, `success`, `danger` | `info`    |
-| `animate` | Draws the border once, when the frame mounts    | `false`   |
-| `as`      | `div`, `section`, `article`, `aside`            | `div`     |
+| Prop      | Values                                                                        | Default   |
+| --------- | ----------------------------------------------------------------------------- | --------- |
+| `variant` | `corners`, `octagon`, `lines`                                                 | `corners` |
+| `tone`    | `info`, `arcane`, `reward`, `success`, `danger`                               | `info`    |
+| `fill`    | Puts the content on a tint of the border colour                               | `false`   |
+| `animate` | `true` draws the frame once, when it mounts; `page` also fades its content in | `false`   |
+| `as`      | `div`, `section`, `article`, `aside`                                          | `div`     |
 
-To replay the entrance, change the `key` of the frame.
+To replay the entrance, change the `key` of the frame. For a page change:
+
+```tsx
+<Frame key={pathname} fill animate="page">
+  <Page />
+</Frame>
+```
+
+With `page`, the frame takes the first half of `--sys-base` and the content the second half. Only child
+elements fade, not bare text. The content can be used from the start, even before it is visible.
 
 It also accepts `className`, `ref` and native attributes.
 
@@ -87,7 +97,8 @@ Three themes are included. Put `data-sys-theme` on `<html>` or on any element:
 | `neon`           | Blue-black background, cyan `info`, corners glow |
 
 System does not paint the page: use `background: var(--sys-surface)` and `color: var(--sys-text)`. Lines
-are `--sys-stroke` thick (1 px). `--sys-glow` takes a CSS `filter` value, or `none`.
+are `--sys-stroke` thick (1 px). `--sys-glow` takes a CSS `filter` value, or `none`. `--sys-fill` is the
+share of the border colour in a filled frame.
 
 ## Guarantees
 

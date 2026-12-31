@@ -1,6 +1,7 @@
 // The three shapes are adapted from Arwes (createFrameCornersSettings, createFrameOctagonSettings
 // and createFrameLinesSettings in @arwes/frames 1.0.0-next.25020502, https://github.com/arwes/arwes).
 // Copyright (c) 2014 - 2024 Romel Perez (romelperez.dev). MIT licence: THIRD_PARTY_NOTICES.md.
+// The fill and the page entrance follow the Frame of arwes 1.0.0-alpha.5, by the same author (MIT).
 // Redrawn as declarative SVG and CSS: no measurement, no effect, no eval, no HTML string.
 import type { ElementType, HTMLAttributes, ReactNode, Ref } from "react";
 import { cx } from "./cx.ts";
@@ -13,8 +14,13 @@ export interface FrameProps extends Omit<HTMLAttributes<HTMLElement>, "dangerous
   variant?: FrameVariant;
   /** Colour of the border only; the content keeps its own colours. Default: `info`. */
   tone?: Tone;
-  /** Draws the border once when the frame mounts. The still border is always complete. */
-  animate?: boolean;
+  /** Puts the content on a tint of the border colour. */
+  fill?: boolean;
+  /**
+   * Draws the frame once when it mounts; the still frame is always complete. `page` is for a whole
+   * page: the frame comes first, then its child elements fade in, in the same total time.
+   */
+  animate?: boolean | "page";
   /** Element rendered around the content. Default: `div`. */
   as?: "div" | "section" | "article" | "aside";
   ref?: Ref<HTMLElement>;
@@ -24,6 +30,7 @@ export interface FrameProps extends Omit<HTMLAttributes<HTMLElement>, "dangerous
 export function Frame({
   variant = "corners",
   tone = "info",
+  fill = false,
   animate = false,
   as = "div",
   className,
@@ -35,9 +42,18 @@ export function Frame({
   return (
     <Element
       {...props}
-      className={cx("sys-frame", `sys-tone-${tone}`, animate && "sys-frame-animate", className)}
+      className={cx(
+        "sys-frame",
+        `sys-tone-${tone}`,
+        animate && "sys-frame-animate",
+        animate === "page" && "sys-frame-page",
+        className,
+      )}
     >
       <span aria-hidden="true" className="sys-frame-art">
+        {fill && (
+          <i className={cx("sys-frame-fill", variant === "octagon" && "sys-frame-fill-cut")} />
+        )}
         {ART[variant]}
       </span>
       {children}

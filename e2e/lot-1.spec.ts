@@ -186,6 +186,8 @@ test("lines are 1 px thick, and marks 2 px, at any corner size", async ({ page }
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await page.getByLabel("Theme").selectOption("dark");
+  // The fill would count as part of the line.
+  await page.getByLabel("Fill").uncheck();
   for (const corner of [16, 30, 48]) {
     for (const [id, px] of [
       ["corners", 1],

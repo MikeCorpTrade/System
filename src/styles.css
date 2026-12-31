@@ -19,6 +19,7 @@
   --sys-tone-success: oklch(0.8 0.15 158);
   --sys-tone-danger: oklch(0.7 0.18 22);
   --sys-glow: none;
+  --sys-fill: 10%;
 }
 :where([data-sys-theme="light"]) {
   --sys-surface: #fff;
@@ -32,6 +33,7 @@
   --sys-tone-success: oklch(0.5 0.12 155);
   --sys-tone-danger: oklch(0.53 0.2 25);
   --sys-glow: none;
+  --sys-fill: 6%;
 }
 :where([data-sys-theme="neon"]) {
   --sys-surface: oklch(0.15 0.02 265);
@@ -45,6 +47,7 @@
   --sys-tone-success: oklch(0.8 0.15 158);
   --sys-tone-danger: oklch(0.7 0.18 22);
   --sys-glow: drop-shadow(0 0 4px currentColor);
+  --sys-fill: 10%;
 }
 :where([data-sys-theme="dark"], [data-sys-theme="neon"]) {
   color-scheme: dark;
@@ -98,6 +101,24 @@
 }
 .sys-frame-art > * {
   position: absolute;
+}
+
+/* Fill: a tint, so that text keeps its contrast. --sys-fill is the share of the border colour. */
+.sys-frame-fill {
+  inset: 0;
+  background: color-mix(in oklab, var(--sys-tone) var(--sys-fill), var(--sys-surface));
+}
+.sys-frame-fill-cut {
+  clip-path: polygon(
+    var(--sys-cut) 0,
+    calc(100% - var(--sys-cut)) 0,
+    100% var(--sys-cut),
+    100% calc(100% - var(--sys-cut)),
+    calc(100% - var(--sys-cut)) 100%,
+    var(--sys-cut) 100%,
+    0 calc(100% - var(--sys-cut)),
+    0 var(--sys-cut)
+  );
 }
 
 .sys-at-tl {
@@ -206,19 +227,31 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sys-frame-animate > .sys-frame-art > .sys-frame-corner > line {
-    animation: sys-draw var(--sys-base) var(--sys-ease);
+  .sys-frame-animate {
+    --sys-enter: var(--sys-base);
+    --sys-enter-ease: var(--sys-ease);
   }
-  .sys-frame-animate > .sys-frame-art > :is(.sys-frame-cut, .sys-frame-mark) {
-    animation: sys-fade var(--sys-base) var(--sys-ease);
+  /* Page: the frame takes the first half and the content the second. */
+  .sys-frame-page {
+    --sys-enter: calc(var(--sys-base) / 2);
+    --sys-enter-ease: ease-in;
+  }
+  .sys-frame-page > :not(.sys-frame-art) {
+    animation: sys-fade var(--sys-enter) var(--sys-enter-ease) var(--sys-enter) backwards;
+  }
+  .sys-frame-animate > .sys-frame-art > .sys-frame-corner > line {
+    animation: sys-draw var(--sys-enter) var(--sys-enter-ease);
+  }
+  .sys-frame-animate > .sys-frame-art > :is(.sys-frame-fill, .sys-frame-cut, .sys-frame-mark) {
+    animation: sys-fade var(--sys-enter) var(--sys-enter-ease);
   }
   .sys-frame-animate
     > .sys-frame-art
     > :is(.sys-frame-edge, .sys-frame-line):is(.sys-at-t, .sys-at-b) {
-    animation: sys-grow-x var(--sys-base) var(--sys-ease);
+    animation: sys-grow-x var(--sys-enter) var(--sys-enter-ease);
   }
   .sys-frame-animate > .sys-frame-art > .sys-frame-edge:is(.sys-at-l, .sys-at-r) {
-    animation: sys-grow-y var(--sys-base) var(--sys-ease);
+    animation: sys-grow-y var(--sys-enter) var(--sys-enter-ease);
   }
 }
 
@@ -227,7 +260,7 @@
   .sys-frame-art {
     color: CanvasText;
   }
-  .sys-frame-art > i {
+  .sys-frame-art > i:not(.sys-frame-fill) {
     background: CanvasText;
     forced-color-adjust: none;
   }
