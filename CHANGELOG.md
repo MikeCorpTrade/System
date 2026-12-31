@@ -5,4 +5,6 @@ Versions follow [Semantic Versioning](https://semver.org). Before 1.0, a minor v
 ## Unreleased
 
 - Design tokens as `--sys-*` CSS variables, with the `dark`, `light` and `neon` themes.
-- `Frame` with the `corners`, `octagon` and `lines` shapes, in 1 px lines.
+- `Frame` with the `corners`, `octagon` and `lines` shapes: 1 px lines, with 2 px corners for
+  `corners`.
+- `Frame` accepts `fill`, and `animate="page"` for a page change.

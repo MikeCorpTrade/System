@@ -27,12 +27,12 @@ test("works under a CSP without unsafe-inline or unsafe-eval", async ({ page }) 
 });
 
 for (const variant of VARIANTS) {
-  test(`${variant} draws once in 500 ms and replays on a new mount`, async ({ page }) => {
+  test(`${variant} draws once in 250 ms and replays on a new mount`, async ({ page }) => {
     await page.goto("/");
     await expect.poll(() => running(page)).toBe(0);
     const declared = await animations(page, variant);
     expect(declared.length).toBeGreaterThan(0);
-    expect(new Set(declared)).toEqual(new Set(["0.5s x1"]));
+    expect(new Set(declared)).toEqual(new Set(["0.25s x1"]));
     const started = page.getByTestId(variant).evaluate(
       (old) =>
         new Promise<boolean>((resolve) => {
@@ -152,7 +152,7 @@ test("only neon glows, and no page has a pattern", async ({ page }) => {
 });
 
 /** Visible thickness in CSS pixels of the top line, `inset` pixels from the left of the frame. */
-async function thickness(page: Page, id: string, inset: number) {
+async function thickness(page: Page, id: string, inset: number, colour: string) {
   const frame = page.getByTestId(id);
   await frame.scrollIntoViewIfNeeded();
   const box = await frame.boundingBox();
@@ -161,43 +161,59 @@ async function thickness(page: Page, id: string, inset: number) {
     clip: { x: Math.round(box.x) + inset, y: Math.floor(box.y) - 4, width: 1, height: 12 },
   });
   const reader = await page.context().newPage();
-  const sum = await reader.evaluate(async (data) => {
-    const image = new Image();
-    image.src = `data:image/png;base64,${data}`;
-    await image.decode();
-    const canvas = document.createElement("canvas");
-    canvas.width = image.width;
-    canvas.height = image.height;
-    const context = canvas.getContext("2d");
-    if (!context) throw new Error("no canvas");
-    context.drawImage(image, 0, 0);
-    // Light added to the background, so an antialiased line counts for what it covers.
-    const { data: px } = context.getImageData(0, 0, 1, image.height);
-    const back = px[0] ?? 0;
-    let total = 0;
-    for (let i = 0; i < px.length; i += 4) total += ((px[i] ?? 0) - back) / (255 - back);
-    return total / (image.height / 12);
-  }, png.toString("base64"));
+  const sum = await reader.evaluate(
+    async ([data, line]) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${data}`;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("no canvas");
+      context.fillStyle = line;
+      context.fillRect(0, 0, 1, 1);
+      const full = context.getImageData(0, 0, 1, 1).data[0] ?? 0;
+      context.drawImage(image, 0, 0);
+      // Light added to the background, so an antialiased line counts for what it covers.
+      const { data: px } = context.getImageData(0, 0, 1, image.height);
+      const back = px[0] ?? 0;
+      let total = 0;
+      for (let i = 0; i < px.length; i += 4) total += ((px[i] ?? 0) - back) / (full - back);
+      return total / (image.height / 12);
+    },
+    [png.toString("base64"), colour] as const,
+  );
   await reader.close();
   return sum;
 }
 
-test("lines are 1 px thick, and marks 2 px, at any corner size", async ({ page }) => {
+test("lines are 1 px thick, corners and marks 2 px, at any corner size", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await page.getByLabel("Theme").selectOption("dark");
+  // The fill would count as part of the line.
+  await page.getByLabel("Fill").uncheck();
   for (const corner of [16, 30, 48]) {
-    for (const [id, px] of [
-      ["corners", 1],
-      ["octagon", 1],
-      ["lines", 2],
+    // `inset` is inside the corner or the mark, or past it for the outline and the octagon.
+    for (const [id, part, inset, px] of [
+      ["corners", ".sys-frame-outline", 80, 1],
+      ["corners", "line", 6, 2],
+      ["octagon", ".sys-frame-edge", 20, 1],
+      ["lines", ".sys-frame-mark", 6, 2],
     ] as const) {
-      await page
-        .getByTestId(id)
-        .evaluate((el, size) => el.style.setProperty("--sys-corner", `${size}px`), corner);
-      // Inside the corner line and the mark, but past the cut for the octagon.
-      const measured = await thickness(page, id, id === "octagon" ? 20 : 6);
-      expect(Math.abs(measured - px), `${id} at ${corner}: ${measured}`).toBeLessThan(0.15);
+      const colour = await page.getByTestId(id).evaluate(
+        (el, [size, selector]) => {
+          el.style.setProperty("--sys-corner", `${size}px`);
+          for (const line of el.querySelectorAll<HTMLElement>(".sys-frame-outline"))
+            line.hidden = selector === "line";
+          const drawn = el.querySelector(selector);
+          return drawn ? getComputedStyle(drawn).color : "";
+        },
+        [corner, part] as const,
+      );
+      const measured = await thickness(page, id, inset, colour);
+      expect(Math.abs(measured - px), `${id} ${part} at ${corner}: ${measured}`).toBeLessThan(0.15);
     }
   }
 });
