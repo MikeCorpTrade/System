@@ -71,8 +71,12 @@ To replay the entrance, change the `key` of the frame. For a page change:
 </Frame>
 ```
 
-With `page`, the frame takes the first half of `--sys-base` and the content the second half. Only child
-elements fade, not bare text. The content can be used from the start, even before it is visible.
+The `corners` frame has a thin outline (`--sys-stroke`) and thicker corners (`--sys-corner-stroke`). The
+outline grows from its centre while the corners and the fill appear, in 250 ms (`--sys-base`).
+
+With `page`, the frame waits 600 ms (`--sys-page-pause`), is drawn, then its content fades in for 250 ms.
+Set the pause to `0ms` for a faster page. Only child elements fade, not bare text. The content can be used
+from the start, even before it is visible.
 
 It also accepts `className`, `ref` and native attributes.
 
@@ -97,7 +101,7 @@ Three themes are included. Put `data-sys-theme` on `<html>` or on any element:
 | `neon`           | Blue-black background, cyan `info`, corners glow |
 
 System does not paint the page: use `background: var(--sys-surface)` and `color: var(--sys-text)`. Lines
-are `--sys-stroke` thick (1 px). `--sys-glow` takes a CSS `filter` value, or `none`. `--sys-fill` is the
+are `--sys-stroke` thick (1 px), corners `--sys-corner-stroke` (2 px). `--sys-glow` takes a CSS `filter` value, or `none`. `--sys-fill` is the
 share of the border colour in a filled frame.
 
 ## Guarantees

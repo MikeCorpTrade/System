@@ -11,12 +11,12 @@ System has no runtime dependency. This file lists the source code adapted from o
 Only shapes are adapted. They are redrawn in SVG and CSS; no Arwes engine code is included and Arwes is
 not a dependency.
 
-| File here                         | Arwes source                     | What is adapted                                              |
-| --------------------------------- | -------------------------------- | ------------------------------------------------------------ |
-| `src/frame.tsx`, `src/styles.css` | `createFrameCornersSettings`     | Four L-shaped corner lines, drawn on entrance                |
-| `src/frame.tsx`, `src/styles.css` | `createFrameOctagonSettings`     | Outline with four cut corners                                |
-| `src/frame.tsx`, `src/styles.css` | `createFrameLinesSettings`       | Top and bottom lines with short marks at their ends          |
-| `src/frame.tsx`, `src/styles.css` | `Frame` of `arwes` 1.0.0-alpha.5 | Dark tint behind the content; frame then content on entrance |
+| File here                         | Arwes source                     | What is adapted                                                    |
+| --------------------------------- | -------------------------------- | ------------------------------------------------------------------ |
+| `src/frame.tsx`, `src/styles.css` | `createFrameCornersSettings`     | Four L-shaped corner lines, drawn on entrance                      |
+| `src/frame.tsx`, `src/styles.css` | `createFrameOctagonSettings`     | Outline with four cut corners                                      |
+| `src/frame.tsx`, `src/styles.css` | `createFrameLinesSettings`       | Top and bottom lines with short marks at their ends                |
+| `src/frame.tsx`, `src/styles.css` | `Frame` of `arwes` 1.0.0-alpha.5 | Thin outline with thicker corners, tint, entrance order and timing |
 
 Left out on purpose: `formatFrameDimension` (uses `eval`), `renderFrameElements` and
 `animateTextSequence` (write `innerHTML`), and the animator (does not survive a StrictMode remount).

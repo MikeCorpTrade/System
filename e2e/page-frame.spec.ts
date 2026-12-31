@@ -18,29 +18,45 @@ const opacity = (page: Page, selector: string) =>
     .first()
     .evaluate((el) => Number(getComputedStyle(el).opacity));
 
-test("a page change draws the frame, then the content, in 500 ms", async ({ page }) => {
+/** Share of the top line that is drawn, checked to be centred. */
+const width = (page: Page) =>
+  page.getByTestId("screen").evaluate((el) => {
+    const frame = el.getBoundingClientRect();
+    const line = el.querySelector(".sys-frame-outline.sys-at-t")?.getBoundingClientRect();
+    if (!line) throw new Error("no outline");
+    const middle = (r: DOMRect) => r.left + r.width / 2;
+    if (Math.abs(middle(line) - middle(frame)) > 1) throw new Error("not centred");
+    return Math.round((line.width / (frame.width - 4)) * 1000) / 1000;
+  });
+
+test("a page change waits 600 ms, then draws the frame and the content in 250 ms each", async ({
+  page,
+}) => {
   await page.goto("/");
   for (const name of ["Reports", "Archive", "Overview"]) {
     await expect.poll(() => page.evaluate(() => document.getAnimations().length)).toBe(0);
     await open(page, name);
     await expect(page.getByRole("heading", { name })).toBeAttached();
-    const ends = await page
-      .getByTestId("screen")
-      .evaluate((el) =>
-        el
-          .getAnimations({ subtree: true })
-          .map((a) => Number(a.effect?.getComputedTiming().endTime)),
-      );
-    expect(ends.length).toBeGreaterThan(0);
-    expect(Math.max(...ends)).toBe(500);
-    await freeze(page, 125);
-    const half = await opacity(page, ".sys-frame-fill");
-    expect(half).toBeGreaterThan(0);
-    expect(half).toBeLessThan(1);
+    await freeze(page, 590);
+    expect(await opacity(page, ".sys-frame-fill")).toBe(0);
+    expect(await opacity(page, ".sys-frame-corner")).toBe(0);
+    expect(await width(page)).toBe(0);
+    await freeze(page, 725);
+    const half = await width(page);
+    expect(half).toBeGreaterThan(0.1);
+    expect(half).toBeLessThan(0.9);
+    expect(await opacity(page, ".sys-frame-fill")).toBeGreaterThan(0);
     expect(await opacity(page, "h3")).toBe(0);
-    await freeze(page, 499);
+    await freeze(page, 850);
+    expect(await width(page)).toBe(1);
     expect(await opacity(page, ".sys-frame-fill")).toBe(1);
+    expect(await opacity(page, "h3")).toBe(0);
+    await freeze(page, 1099);
     expect(await opacity(page, "h3")).toBeGreaterThan(0.9);
+    const ends = await page.evaluate(() =>
+      document.getAnimations().map((a) => Number(a.effect?.getComputedTiming().endTime)),
+    );
+    expect(Math.max(...ends)).toBe(1100);
     await page.evaluate(() => document.getAnimations().forEach((a) => a.finish()));
   }
 });
@@ -56,7 +72,6 @@ test("the content can be used before it is visible", async ({ page }) => {
 test("reduced motion shows the new page at once", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.getByLabel("600 ms pause before a page").check();
   await open(page, "Archive");
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   expect(await opacity(page, "h3")).toBe(1);

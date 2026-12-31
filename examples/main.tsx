@@ -13,7 +13,6 @@ function Demo() {
   const [theme, setTheme] = useState<(typeof THEMES)[number]>("neon");
   const [run, setRun] = useState(0);
   const [fill, setFill] = useState(true);
-  const [pause, setPause] = useState(false);
   const [current, setCurrent] = useState<(typeof PAGES)[number]>("Overview");
   return (
     <div className="page" data-sys-theme={theme}>
@@ -39,10 +38,6 @@ function Demo() {
             <input type="checkbox" checked={fill} onChange={(e) => setFill(e.target.checked)} />
             Fill
           </label>
-          <label className="check">
-            <input type="checkbox" checked={pause} onChange={(e) => setPause(e.target.checked)} />
-            600 ms pause before a page
-          </label>
         </div>
 
         <h2>Page change</h2>
@@ -63,11 +58,11 @@ function Demo() {
           as="section"
           fill={fill}
           animate="page"
-          className={pause ? "card screen paused" : "card screen"}
+          className="card screen"
           data-testid="screen"
         >
           <h3>{current}</h3>
-          <p className="muted">The frame is drawn first, then the content appears.</p>
+          <p className="muted">A short pause, then the frame, then the content.</p>
           <p>Sample content of the {current.toLowerCase()} page.</p>
           <a href="#screen">A link inside</a>
         </Frame>

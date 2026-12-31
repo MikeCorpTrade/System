@@ -1,7 +1,8 @@
 // The three shapes are adapted from Arwes (createFrameCornersSettings, createFrameOctagonSettings
 // and createFrameLinesSettings in @arwes/frames 1.0.0-next.25020502, https://github.com/arwes/arwes).
 // Copyright (c) 2014 - 2024 Romel Perez (romelperez.dev). MIT licence: THIRD_PARTY_NOTICES.md.
-// The fill and the page entrance follow the Frame of arwes 1.0.0-alpha.5, by the same author (MIT).
+// The corners shape, the fill and the entrance follow the Frame of arwes 1.0.0-alpha.5, by the same
+// author (MIT).
 // Redrawn as declarative SVG and CSS: no measurement, no effect, no eval, no HTML string.
 import type { ElementType, HTMLAttributes, ReactNode, Ref } from "react";
 import { cx } from "./cx.ts";
@@ -18,7 +19,7 @@ export interface FrameProps extends Omit<HTMLAttributes<HTMLElement>, "dangerous
   fill?: boolean;
   /**
    * Draws the frame once when it mounts; the still frame is always complete. `page` is for a whole
-   * page: the frame comes first, then its child elements fade in, in the same total time.
+   * page: after a pause the frame comes first, then its child elements fade in.
    */
   animate?: boolean | "page";
   /** Element rendered around the content. Default: `div`. */
@@ -51,9 +52,7 @@ export function Frame({
       )}
     >
       <span aria-hidden="true" className="sys-frame-art">
-        {fill && (
-          <i className={cx("sys-frame-fill", variant === "octagon" && "sys-frame-fill-cut")} />
-        )}
+        {fill && <i className={cx("sys-frame-fill", `sys-frame-fill-${variant}`)} />}
         {ART[variant]}
       </span>
       {children}
@@ -83,6 +82,10 @@ function Cut({ at, d }: { at: string; d: string }) {
 const ART: Record<FrameVariant, ReactNode> = {
   corners: (
     <>
+      <i className="sys-frame-outline sys-at-t" />
+      <i className="sys-frame-outline sys-at-r" />
+      <i className="sys-frame-outline sys-at-b" />
+      <i className="sys-frame-outline sys-at-l" />
       <Corner at="sys-at-tl" x="0" y="0" />
       <Corner at="sys-at-tr" x="100%" y="0" />
       <Corner at="sys-at-br" x="100%" y="100%" />
