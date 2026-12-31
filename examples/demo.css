@@ -1,0 +1,80 @@
+/* Page layout and an example theme. None of this ships with System. */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+.page {
+  min-height: 100vh;
+  background-color: var(--sys-surface);
+  color: var(--sys-text);
+}
+.theme-neon {
+  color-scheme: dark;
+  --sys-surface: oklch(0.15 0.02 265);
+  --sys-text: oklch(0.96 0.01 250);
+  --sys-text-muted: oklch(0.72 0.03 255);
+  --sys-line: oklch(0.6 0.1 255 / 0.16);
+  --sys-tone-info: oklch(0.85 0.14 205);
+  --sys-tone-arcane: oklch(0.68 0.2 295);
+}
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+h1,
+h2,
+h3 {
+  letter-spacing: 0.04em;
+}
+h2 {
+  margin-top: 40px;
+  font-size: 1.1rem;
+}
+h3 {
+  margin: 0;
+}
+.muted {
+  color: var(--sys-text-muted);
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+.toolbar select,
+.toolbar button {
+  min-height: 44px;
+  padding: 0 12px;
+  font: inherit;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 24px;
+}
+.card {
+  padding: var(--sys-pad-md);
+  overflow-wrap: anywhere;
+}
+a {
+  color: inherit;
+}
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--sys-tone-info);
+  outline-offset: 2px;
+}
+.sample {
+  display: grid;
+  place-items: center;
+  height: 140px;
+  border: 1px solid var(--sys-line);
+}
+
+/* Low frames need shorter corners. */
+.low {
+  --sys-corner: 18px;
+}

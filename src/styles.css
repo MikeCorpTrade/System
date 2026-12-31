@@ -1,0 +1,231 @@
+/*
+ * System. Every value a theme may change is a --sys-* variable. The defaults have no specificity
+ * (:where), so any :root or class rule of the application replaces them.
+ */
+/*
+ * Colours. Dark by default; data-sys-theme switches any part of the page. light-dark() is avoided:
+ * bundlers rewrite it in a way that loses the colours when color-scheme is not set on :root.
+ * --sys-line is decorative; a line that carries meaning uses --sys-line-strong.
+ */
+:where(:root, [data-sys-theme="dark"]) {
+  --sys-surface: oklch(0.2 0.015 250);
+  --sys-text: oklch(0.96 0.005 250);
+  --sys-text-muted: oklch(0.74 0.02 250);
+  --sys-line: oklch(0.36 0.02 250);
+  --sys-line-strong: oklch(0.66 0.03 250);
+  --sys-tone-info: oklch(0.8 0.12 215);
+  --sys-tone-arcane: oklch(0.72 0.16 300);
+  --sys-tone-reward: oklch(0.83 0.14 88);
+  --sys-tone-success: oklch(0.8 0.15 158);
+  --sys-tone-danger: oklch(0.7 0.18 22);
+}
+:where([data-sys-theme="light"]) {
+  --sys-surface: oklch(0.98 0.004 250);
+  --sys-text: oklch(0.22 0.02 250);
+  --sys-text-muted: oklch(0.46 0.02 250);
+  --sys-line: oklch(0.86 0.01 250);
+  --sys-line-strong: oklch(0.55 0.03 250);
+  --sys-tone-info: oklch(0.5 0.12 235);
+  --sys-tone-arcane: oklch(0.5 0.2 300);
+  --sys-tone-reward: oklch(0.52 0.11 75);
+  --sys-tone-success: oklch(0.5 0.12 155);
+  --sys-tone-danger: oklch(0.53 0.2 25);
+}
+:where([data-sys-theme="dark"]) {
+  color-scheme: dark;
+}
+:where([data-sys-theme="light"]) {
+  color-scheme: light;
+}
+
+:where(:root) {
+  /* Shape and space. */
+  --sys-stroke: 1px;
+  --sys-corner: 30px;
+  --sys-cut: 12px;
+  --sys-grid: 40px;
+  --sys-pad-sm: 12px;
+  --sys-pad-md: 20px;
+  --sys-pad-lg: 28px;
+
+  /* Motion: one entrance, 500 ms at most, nothing permanent. */
+  --sys-fast: 150ms;
+  --sys-base: 500ms;
+  --sys-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.sys-tone-info {
+  --sys-tone: var(--sys-tone-info);
+}
+.sys-tone-arcane {
+  --sys-tone: var(--sys-tone-arcane);
+}
+.sys-tone-reward {
+  --sys-tone: var(--sys-tone-reward);
+}
+.sys-tone-success {
+  --sys-tone: var(--sys-tone-success);
+}
+.sys-tone-danger {
+  --sys-tone: var(--sys-tone-danger);
+}
+
+/* Frame: the drawing sits behind the content, inside the frame's own stacking context. */
+.sys-frame {
+  position: relative;
+  isolation: isolate;
+}
+.sys-frame-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: var(--sys-tone);
+  pointer-events: none;
+}
+.sys-frame-art > * {
+  position: absolute;
+}
+
+.sys-at-tl {
+  top: 0;
+  left: 0;
+}
+.sys-at-tr {
+  top: 0;
+  right: 0;
+}
+.sys-at-br {
+  right: 0;
+  bottom: 0;
+}
+.sys-at-bl {
+  bottom: 0;
+  left: 0;
+}
+.sys-at-t {
+  top: 0;
+}
+.sys-at-r {
+  right: 0;
+}
+.sys-at-b {
+  bottom: 0;
+}
+.sys-at-l {
+  left: 0;
+}
+
+/* The 16 unit drawing is scaled to --sys-corner, and the line gets thicker with it. */
+.sys-frame-corner {
+  display: block;
+  width: var(--sys-corner);
+  height: var(--sys-corner);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+/* Octagon: the cuts keep the stroke of the straight edges, whatever --sys-cut is. */
+.sys-frame-corner.sys-frame-cut {
+  width: var(--sys-cut);
+  height: var(--sys-cut);
+}
+.sys-frame-cut > path {
+  stroke-width: var(--sys-stroke);
+  vector-effect: non-scaling-stroke;
+}
+.sys-frame-edge {
+  background: currentColor;
+}
+.sys-frame-edge:is(.sys-at-t, .sys-at-b) {
+  inset-inline: var(--sys-cut);
+  height: var(--sys-stroke);
+}
+.sys-frame-edge:is(.sys-at-l, .sys-at-r) {
+  inset-block: var(--sys-cut);
+  width: var(--sys-stroke);
+}
+
+/* Lines: two full lines with a thicker mark at each end. */
+.sys-frame-line {
+  inset-inline: 0;
+  height: var(--sys-stroke);
+  background: currentColor;
+  opacity: 0.45;
+}
+.sys-frame-mark {
+  width: calc(var(--sys-corner) * 0.6);
+  height: calc(var(--sys-stroke) * 3);
+  background: currentColor;
+}
+
+/* Entrance: keyframes only say where it starts, so removing them hides nothing. */
+@keyframes sys-draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sys-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sys-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes sys-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sys-frame-animate > .sys-frame-art > .sys-frame-corner:not(.sys-frame-cut) > path {
+    animation: sys-draw var(--sys-base) var(--sys-ease);
+  }
+  .sys-frame-animate > .sys-frame-art > :is(.sys-frame-cut, .sys-frame-mark) {
+    animation: sys-fade var(--sys-base) var(--sys-ease);
+  }
+  .sys-frame-animate
+    > .sys-frame-art
+    > :is(.sys-frame-edge, .sys-frame-line):is(.sys-at-t, .sys-at-b) {
+    animation: sys-grow-x var(--sys-base) var(--sys-ease);
+  }
+  .sys-frame-animate > .sys-frame-art > .sys-frame-edge:is(.sys-at-l, .sys-at-r) {
+    animation: sys-grow-y var(--sys-base) var(--sys-ease);
+  }
+}
+
+/* Forced colours remove backgrounds; the border is decoration, so it follows the text colour. */
+@media (forced-colors: active) {
+  .sys-frame-art {
+    color: CanvasText;
+  }
+  .sys-frame-art > i {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+/* Background */
+.sys-background-grid {
+  background-image:
+    linear-gradient(var(--sys-line) var(--sys-stroke), transparent var(--sys-stroke)),
+    linear-gradient(90deg, var(--sys-line) var(--sys-stroke), transparent var(--sys-stroke));
+  background-size: var(--sys-grid) var(--sys-grid);
+}
+.sys-background-lines {
+  background-image: linear-gradient(
+    var(--sys-line) var(--sys-stroke),
+    transparent var(--sys-stroke)
+  );
+  background-size: 100% var(--sys-grid);
+}
