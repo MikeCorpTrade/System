@@ -112,24 +112,92 @@ test("borders stay visible in forced colours", async ({ page }) => {
   );
 });
 
+const THEMES = ["neon", "dark", "light"] as const;
+
 test("every tone has its own colour in every theme", async ({ page }) => {
   await page.goto("/");
-  const seen: string[] = [];
-  for (const theme of ["neon", "dark", "light"]) {
+  for (const theme of THEMES) {
     await page.getByLabel("Theme").selectOption(theme);
-    const { lines, text } = await page.evaluate(() => {
-      const frames = [...document.querySelectorAll('[data-testid^="tone-"]')];
+    const tones = await page.evaluate(() =>
+      [...document.querySelectorAll('[data-testid^="tone-"]')].map((frame) => {
+        const line = frame.querySelector(".sys-frame-art line");
+        return line ? getComputedStyle(line).stroke : "";
+      }),
+    );
+    expect(new Set(tones).size, theme).toBe(5);
+    // An undefined variable falls back to the text colour.
+    const text = await page.locator(".page").evaluate((el) => getComputedStyle(el).color);
+    expect(tones, theme).not.toContain(text);
+    if (theme === "dark") expect(tones[0]).toBe("rgb(255, 255, 255)");
+    if (theme === "light") expect(tones[0]).toBe("rgb(0, 0, 0)");
+  }
+});
+
+test("only neon glows, and no page has a pattern", async ({ page }) => {
+  await page.goto("/");
+  for (const theme of THEMES) {
+    await page.getByLabel("Theme").selectOption(theme);
+    const { glows, images } = await page.evaluate(() => {
+      const styles = [...document.querySelectorAll("body, .page, .page *")].map((el) =>
+        getComputedStyle(el),
+      );
       return {
-        text: getComputedStyle(frames[0] as Element).color,
-        lines: frames.map((f) => {
-          const path = f.querySelector(".sys-frame-art path");
-          return path ? getComputedStyle(path).stroke : "";
-        }),
+        glows: styles.filter((s) => s.filter !== "none" || s.boxShadow !== "none").length,
+        images: styles.filter((s) => s.backgroundImage !== "none").length,
       };
     });
-    // An undefined variable falls back to the text colour.
-    expect(new Set([...lines, text]).size, theme).toBe(6);
-    seen.push(lines.join());
+    expect(glows > 0, theme).toBe(theme === "neon");
+    expect(images, theme).toBe(0);
   }
-  expect(new Set(seen).size).toBe(3);
+});
+
+/** Visible thickness in CSS pixels of the top line, `inset` pixels from the left of the frame. */
+async function thickness(page: Page, id: string, inset: number) {
+  const frame = page.getByTestId(id);
+  await frame.scrollIntoViewIfNeeded();
+  const box = await frame.boundingBox();
+  if (!box) throw new Error("no frame");
+  const png = await page.screenshot({
+    clip: { x: Math.round(box.x) + inset, y: Math.floor(box.y) - 4, width: 1, height: 12 },
+  });
+  const reader = await page.context().newPage();
+  const sum = await reader.evaluate(async (data) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${data}`;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("no canvas");
+    context.drawImage(image, 0, 0);
+    // Light added to the background, so an antialiased line counts for what it covers.
+    const { data: px } = context.getImageData(0, 0, 1, image.height);
+    const back = px[0] ?? 0;
+    let total = 0;
+    for (let i = 0; i < px.length; i += 4) total += ((px[i] ?? 0) - back) / (255 - back);
+    return total / (image.height / 12);
+  }, png.toString("base64"));
+  await reader.close();
+  return sum;
+}
+
+test("lines are 1 px thick, and marks 2 px, at any corner size", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByLabel("Theme").selectOption("dark");
+  for (const corner of [16, 30, 48]) {
+    for (const [id, px] of [
+      ["corners", 1],
+      ["octagon", 1],
+      ["lines", 2],
+    ] as const) {
+      await page
+        .getByTestId(id)
+        .evaluate((el, size) => el.style.setProperty("--sys-corner", `${size}px`), corner);
+      // Inside the corner line and the mark, but past the cut for the octagon.
+      const measured = await thickness(page, id, id === "octagon" ? 20 : 6);
+      expect(Math.abs(measured - px), `${id} at ${corner}: ${measured}`).toBeLessThan(0.15);
+    }
+  }
 });

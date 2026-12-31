@@ -3,35 +3,50 @@
  * (:where), so any :root or class rule of the application replaces them.
  */
 /*
- * Colours. Dark by default; data-sys-theme switches any part of the page. light-dark() is avoided:
- * bundlers rewrite it in a way that loses the colours when color-scheme is not set on :root.
+ * Colours. Dark by default; data-sys-theme switches any part of the page. In dark and light, info is
+ * the plain foreground and nothing glows; neon is the coloured theme.
  * --sys-line is decorative; a line that carries meaning uses --sys-line-strong.
  */
 :where(:root, [data-sys-theme="dark"]) {
-  --sys-surface: oklch(0.2 0.015 250);
-  --sys-text: oklch(0.96 0.005 250);
-  --sys-text-muted: oklch(0.74 0.02 250);
-  --sys-line: oklch(0.36 0.02 250);
-  --sys-line-strong: oklch(0.66 0.03 250);
-  --sys-tone-info: oklch(0.8 0.12 215);
+  --sys-surface: #0a0a0a;
+  --sys-text: oklch(0.96 0 0);
+  --sys-text-muted: oklch(0.72 0 0);
+  --sys-line: oklch(0.28 0 0);
+  --sys-line-strong: oklch(0.62 0 0);
+  --sys-tone-info: #fff;
   --sys-tone-arcane: oklch(0.72 0.16 300);
   --sys-tone-reward: oklch(0.83 0.14 88);
   --sys-tone-success: oklch(0.8 0.15 158);
   --sys-tone-danger: oklch(0.7 0.18 22);
+  --sys-glow: none;
 }
 :where([data-sys-theme="light"]) {
-  --sys-surface: oklch(0.98 0.004 250);
-  --sys-text: oklch(0.22 0.02 250);
-  --sys-text-muted: oklch(0.46 0.02 250);
-  --sys-line: oklch(0.86 0.01 250);
-  --sys-line-strong: oklch(0.55 0.03 250);
-  --sys-tone-info: oklch(0.5 0.12 235);
+  --sys-surface: #fff;
+  --sys-text: oklch(0.2 0 0);
+  --sys-text-muted: oklch(0.46 0 0);
+  --sys-line: oklch(0.88 0 0);
+  --sys-line-strong: oklch(0.55 0 0);
+  --sys-tone-info: #000;
   --sys-tone-arcane: oklch(0.5 0.2 300);
   --sys-tone-reward: oklch(0.52 0.11 75);
   --sys-tone-success: oklch(0.5 0.12 155);
   --sys-tone-danger: oklch(0.53 0.2 25);
+  --sys-glow: none;
 }
-:where([data-sys-theme="dark"]) {
+:where([data-sys-theme="neon"]) {
+  --sys-surface: oklch(0.15 0.02 265);
+  --sys-text: oklch(0.96 0.01 250);
+  --sys-text-muted: oklch(0.72 0.03 255);
+  --sys-line: oklch(0.6 0.1 255 / 0.16);
+  --sys-line-strong: oklch(0.66 0.03 250);
+  --sys-tone-info: oklch(0.85 0.14 205);
+  --sys-tone-arcane: oklch(0.68 0.2 295);
+  --sys-tone-reward: oklch(0.83 0.14 88);
+  --sys-tone-success: oklch(0.8 0.15 158);
+  --sys-tone-danger: oklch(0.7 0.18 22);
+  --sys-glow: drop-shadow(0 0 4px currentColor);
+}
+:where([data-sys-theme="dark"], [data-sys-theme="neon"]) {
   color-scheme: dark;
 }
 :where([data-sys-theme="light"]) {
@@ -43,7 +58,6 @@
   --sys-stroke: 1px;
   --sys-corner: 30px;
   --sys-cut: 12px;
-  --sys-grid: 40px;
   --sys-pad-sm: 12px;
   --sys-pad-md: 20px;
   --sys-pad-lg: 28px;
@@ -115,15 +129,19 @@
   left: 0;
 }
 
-/* The 16 unit drawing is scaled to --sys-corner, and the line gets thicker with it. */
+/*
+ * The lines run along the edges of the box, which clips their outer half: twice the stroke is drawn,
+ * exactly --sys-stroke is visible, whatever --sys-corner is.
+ */
 .sys-frame-corner {
   display: block;
   width: var(--sys-corner);
   height: var(--sys-corner);
   fill: none;
   stroke: currentColor;
-  stroke-width: 1;
-  filter: drop-shadow(0 0 4px currentColor);
+  stroke-width: calc(var(--sys-stroke) * 2);
+  overflow: hidden;
+  filter: var(--sys-glow);
 }
 
 /* Octagon: the cuts keep the stroke of the straight edges, whatever --sys-cut is. */
@@ -156,7 +174,7 @@
 }
 .sys-frame-mark {
   width: calc(var(--sys-corner) * 0.6);
-  height: calc(var(--sys-stroke) * 3);
+  height: calc(var(--sys-stroke) * 2);
   background: currentColor;
 }
 
@@ -188,7 +206,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sys-frame-animate > .sys-frame-art > .sys-frame-corner:not(.sys-frame-cut) > path {
+  .sys-frame-animate > .sys-frame-art > .sys-frame-corner > line {
     animation: sys-draw var(--sys-base) var(--sys-ease);
   }
   .sys-frame-animate > .sys-frame-art > :is(.sys-frame-cut, .sys-frame-mark) {
@@ -213,19 +231,4 @@
     background: CanvasText;
     forced-color-adjust: none;
   }
-}
-
-/* Background */
-.sys-background-grid {
-  background-image:
-    linear-gradient(var(--sys-line) var(--sys-stroke), transparent var(--sys-stroke)),
-    linear-gradient(90deg, var(--sys-line) var(--sys-stroke), transparent var(--sys-stroke));
-  background-size: var(--sys-grid) var(--sys-grid);
-}
-.sys-background-lines {
-  background-image: linear-gradient(
-    var(--sys-line) var(--sys-stroke),
-    transparent var(--sys-stroke)
-  );
-  background-size: 100% var(--sys-grid);
 }

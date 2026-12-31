@@ -45,31 +45,40 @@ export function Frame({
   );
 }
 
-/** A line of the drawing. `pathLength` makes the entrance independent of the real length. */
-function Corner({ at, box, d }: { at: string; box: number; d: string }) {
+/** Two lines from the corner (x, y). `pathLength` makes the entrance independent of the real length. */
+function Corner({ at, x, y }: { at: string; x: "0" | "100%"; y: "0" | "100%" }) {
   return (
-    <svg className={cx("sys-frame-corner", at)} viewBox={`0 0 ${box} ${box}`} focusable="false">
-      <path d={d} pathLength={1} />
+    <svg className={cx("sys-frame-corner", at)} focusable="false">
+      <line x1={x} y1={y} x2={x === "0" ? "100%" : "0"} y2={y} pathLength={1} />
+      <line x1={x} y1={y} x2={x} y2={y === "0" ? "100%" : "0"} pathLength={1} />
+    </svg>
+  );
+}
+
+/** Oblique line of a cut corner, half a unit inside the box so that it is not clipped. */
+function Cut({ at, d }: { at: string; d: string }) {
+  return (
+    <svg className={cx("sys-frame-corner sys-frame-cut", at)} viewBox="0 0 12 12" focusable="false">
+      <path d={d} />
     </svg>
   );
 }
 
 const ART: Record<FrameVariant, ReactNode> = {
-  // Half a unit inside the box, so that the 1 unit stroke is not clipped.
   corners: (
     <>
-      <Corner at="sys-at-tl" box={16} d="M.5 16V.5H16" />
-      <Corner at="sys-at-tr" box={16} d="M0 .5H15.5V16" />
-      <Corner at="sys-at-br" box={16} d="M15.5 0V15.5H0" />
-      <Corner at="sys-at-bl" box={16} d="M16 15.5H.5V0" />
+      <Corner at="sys-at-tl" x="0" y="0" />
+      <Corner at="sys-at-tr" x="100%" y="0" />
+      <Corner at="sys-at-br" x="100%" y="100%" />
+      <Corner at="sys-at-bl" x="0" y="100%" />
     </>
   ),
   octagon: (
     <>
-      <Corner at="sys-at-tl sys-frame-cut" box={12} d="M.5 12 12 .5" />
-      <Corner at="sys-at-tr sys-frame-cut" box={12} d="M0 .5 11.5 12" />
-      <Corner at="sys-at-br sys-frame-cut" box={12} d="M11.5 0 0 11.5" />
-      <Corner at="sys-at-bl sys-frame-cut" box={12} d="M12 11.5.5 0" />
+      <Cut at="sys-at-tl" d="M.5 12 12 .5" />
+      <Cut at="sys-at-tr" d="M0 .5 11.5 12" />
+      <Cut at="sys-at-br" d="M11.5 0 0 11.5" />
+      <Cut at="sys-at-bl" d="M12 11.5.5 0" />
       <i className="sys-frame-edge sys-at-t" />
       <i className="sys-frame-edge sys-at-r" />
       <i className="sys-frame-edge sys-at-b" />

@@ -26,10 +26,6 @@
       "types": "./dist/frame.d.ts",
       "default": "./dist/frame.js"
     },
-    "./background": {
-      "types": "./dist/background.d.ts",
-      "default": "./dist/background.js"
-    },
     "./styles.css": "./dist/styles.css"
   },
   "scripts": {

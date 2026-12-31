@@ -1,31 +1,21 @@
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
-import {
-  Background,
-  Frame,
-  type BackgroundVariant,
-  type FrameVariant,
-  type Tone,
-} from "../src/index.ts";
+import { Frame, type FrameVariant, type Tone } from "../src/index.ts";
 import "../src/styles.css";
 import "./demo.css";
 
 const FRAMES: FrameVariant[] = ["corners", "octagon", "lines"];
 const TONES: Tone[] = ["info", "arcane", "reward", "success", "danger"];
-const BACKGROUNDS: BackgroundVariant[] = ["grid", "lines", "none"];
 const THEMES = ["neon", "dark", "light"] as const;
 
 function Demo() {
   const [theme, setTheme] = useState<(typeof THEMES)[number]>("neon");
   const [run, setRun] = useState(0);
   return (
-    <Background
-      className={`page theme-${theme}`}
-      data-sys-theme={theme === "light" ? "light" : "dark"}
-    >
+    <div className="page" data-sys-theme={theme}>
       <main>
         <h1>System</h1>
-        <p className="muted">Lot 1: tokens, Frame and Background.</p>
+        <p className="muted">Lot 1: tokens and Frame.</p>
         <div className="toolbar">
           <label>
             Theme{" "}
@@ -67,22 +57,8 @@ function Demo() {
         <Frame variant="octagon" tone="reward" className="card" data-testid="long">
           <p>{"AVeryLongWordWithoutAnySpace".repeat(6)}</p>
         </Frame>
-
-        <h2>Background: variants</h2>
-        <div className="grid">
-          {BACKGROUNDS.map((variant) => (
-            <Background
-              key={variant}
-              variant={variant}
-              className="sample"
-              data-testid={`bg-${variant}`}
-            >
-              {variant}
-            </Background>
-          ))}
-        </div>
       </main>
-    </Background>
+    </div>
   );
 }
 

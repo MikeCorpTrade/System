@@ -8,7 +8,7 @@ A small React 19 UI framework with a tactical HUD look. SVG and CSS, no runtime 
 
 | Lot          | Components                                            | Status    |
 | ------------ | ----------------------------------------------------- | --------- |
-| 1 Foundation | Tokens, `Frame`, `Background`                         | Available |
+| 1 Foundation | Tokens, `Frame`                                       | Available |
 | 2 Actions    | `Button`, `IconButton`, `Tabs`                        | Planned   |
 | 3 Data       | `Panel`, `List`, `Table`, `Stat`, `Progress`, `Badge` | Planned   |
 | 4 Forms      | `Field`, `Input`, `Select`, `Textarea`                | Planned   |
@@ -32,17 +32,14 @@ Open the address shown in the terminal.
 ## Use it
 
 ```tsx
-import { Background } from "@mikecorptrade/system/background";
 import { Frame } from "@mikecorptrade/system/frame";
 import "@mikecorptrade/system/styles.css";
 
 export function Page() {
   return (
-    <Background variant="grid">
-      <Frame variant="corners" tone="arcane" animate>
-        Content
-      </Frame>
-    </Background>
+    <Frame variant="corners" tone="arcane" animate>
+      Content
+    </Frame>
   );
 }
 ```
@@ -67,15 +64,7 @@ It adds no padding. A frame lower than about 80 px needs a smaller `--sys-corner
 
 To replay the entrance, change the `key` of the frame.
 
-### `Background`
-
-Static pattern behind a page or a section.
-
-| Prop      | Values                  | Default |
-| --------- | ----------------------- | ------- |
-| `variant` | `grid`, `lines`, `none` | `grid`  |
-
-Both components also accept `className`, `ref` and native attributes.
+It also accepts `className`, `ref` and native attributes.
 
 ## Theme
 
@@ -89,8 +78,16 @@ them on `:root` or on any element:
 }
 ```
 
-Colours are dark by default. Put `data-sys-theme="light"` or `data-sys-theme="dark"` on any element to switch
-that part of the page.
+Three themes are included. Put `data-sys-theme` on `<html>` or on any element:
+
+| `data-sys-theme` | Look                                             |
+| ---------------- | ------------------------------------------------ |
+| `dark` (default) | Near-black background, white `info`, no glow     |
+| `light`          | White background, black `info`, no glow          |
+| `neon`           | Blue-black background, cyan `info`, corners glow |
+
+System does not paint the page: use `background: var(--sys-surface)` and `color: var(--sys-text)`. Lines
+are `--sys-stroke` thick (1 px). `--sys-glow` takes a CSS `filter` value, or `none`.
 
 ## Guarantees
 

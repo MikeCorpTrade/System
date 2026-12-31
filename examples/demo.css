@@ -1,4 +1,4 @@
-/* Page layout and an example theme. None of this ships with System. */
+/* Page layout. None of this ships with System. */
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
@@ -7,15 +7,6 @@ body {
   min-height: 100vh;
   background-color: var(--sys-surface);
   color: var(--sys-text);
-}
-.theme-neon {
-  color-scheme: dark;
-  --sys-surface: oklch(0.15 0.02 265);
-  --sys-text: oklch(0.96 0.01 250);
-  --sys-text-muted: oklch(0.72 0.03 255);
-  --sys-line: oklch(0.6 0.1 255 / 0.16);
-  --sys-tone-info: oklch(0.85 0.14 205);
-  --sys-tone-arcane: oklch(0.68 0.2 295);
 }
 main {
   max-width: 1040px;
@@ -66,12 +57,6 @@ button:focus-visible,
 select:focus-visible {
   outline: 2px solid var(--sys-tone-info);
   outline-offset: 2px;
-}
-.sample {
-  display: grid;
-  place-items: center;
-  height: 140px;
-  border: 1px solid var(--sys-line);
 }
 
 /* Low frames need shorter corners. */

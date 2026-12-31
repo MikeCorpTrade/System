@@ -4,6 +4,5 @@ Versions follow [Semantic Versioning](https://semver.org). Before 1.0, a minor v
 
 ## Unreleased
 
-- Design tokens as `--sys-*` CSS variables, with light and dark defaults.
-- `Frame` with the `corners`, `octagon` and `lines` shapes.
-- `Background` with the `grid` and `lines` patterns.
+- Design tokens as `--sys-*` CSS variables, with the `dark`, `light` and `neon` themes.
+- `Frame` with the `corners`, `octagon` and `lines` shapes, in 1 px lines.
