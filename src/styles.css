@@ -710,10 +710,17 @@
 }
 
 /*
- * Input, Select and Textarea: a box as wide as its parent. Below 16 px, iOS zooms in on focus.
+ * Input, Select and Textarea: as wide as the parent, between the two lines of a `lines` Frame.
+ * The border draws the lines and the colour of the marks, the background makes the marks thicker:
+ * autofill removes that background, never the lines.
+ * The tone is not inherited: in a danger Panel, a right control would look wrong. Below 16 px, iOS zooms in on focus.
  * The browser colours an autofilled control itself, text and background together.
  */
 .sys-control {
+  --sys-tone: var(--sys-tone-info);
+  --sys-control-line: color-mix(in oklab, var(--sys-tone) 60%, var(--sys-surface));
+  --sys-control-mark: calc(var(--sys-corner) * 0.6);
+  --sys-control-thick: linear-gradient(var(--sys-tone) 0 0);
   box-sizing: border-box;
   display: block;
   width: 100%;
@@ -721,9 +728,24 @@
   min-height: 44px;
   margin: 0;
   padding: 8px 12px;
-  border: var(--sys-stroke) solid var(--sys-line-strong);
+  border: 0 solid var(--sys-control-line);
+  border-block-width: var(--sys-stroke);
+  border-image: linear-gradient(
+      90deg,
+      var(--sys-tone) var(--sys-control-mark),
+      var(--sys-control-line) 0 calc(100% - var(--sys-control-mark)),
+      var(--sys-tone) 0
+    )
+    1 0;
   border-radius: 0;
-  background: var(--sys-surface);
+  background:
+    var(--sys-control-thick) top left,
+    var(--sys-control-thick) top right,
+    var(--sys-control-thick) bottom left,
+    var(--sys-control-thick) bottom right,
+    var(--sys-surface);
+  background-repeat: no-repeat;
+  background-size: var(--sys-control-mark) var(--sys-stroke);
   color: var(--sys-text);
   font: inherit;
   font-size: max(16px, 1rem);
@@ -735,7 +757,9 @@
 }
 .sys-control[aria-invalid="true"] {
   --sys-tone: var(--sys-tone-danger);
-  border-color: var(--sys-tone);
+}
+.sys-control:is([aria-invalid="true"], :hover:not(:disabled)) {
+  --sys-control-line: var(--sys-tone);
 }
 .sys-control:disabled {
   opacity: 0.5;
@@ -794,6 +818,9 @@
   }
   .sys-button {
     border-color: ButtonText;
+  }
+  .sys-control {
+    border-image: none;
   }
   .sys-tab {
     border-bottom-color: Canvas;
