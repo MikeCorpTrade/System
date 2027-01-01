@@ -11,7 +11,7 @@ A small React 19 UI framework with a tactical HUD look. SVG and CSS, no runtime 
 | 1 Foundation | Tokens, `Frame`                                       | Available |
 | 2 Actions    | `Button`, `IconButton`, `Tabs`                        | Available |
 | 3 Data       | `Panel`, `List`, `Table`, `Stat`, `Progress`, `Badge` | Available |
-| 4 Forms      | `Field`, `Input`, `Select`, `Textarea`                | Planned   |
+| 4 Forms      | `Field`, `Input`, `Select`, `Textarea`                | Available |
 
 The long-term goal is a complete framework, built step by step from real needs.
 
@@ -186,6 +186,47 @@ The first column names each row. A table that is too wide scrolls on its own, ne
 ### `Badge`
 
 A short word, such as a status, in a small octagon of one of the four tones.
+
+### `Field`
+
+A label, one control, and its hint and error. They are linked for screen readers, also in server HTML.
+
+```tsx
+<Field label="Station name" hint="Shown on every report." error={errors.name}>
+  <Input name="name" required />
+</Field>
+```
+
+| Prop    | Values                                                                        |
+| ------- | ----------------------------------------------------------------------------- |
+| `label` | Required. Shown above the control                                             |
+| `hint`  | Help, shown below the control                                                 |
+| `error` | Text shown below the control, which also gets `aria-invalid` and a red border |
+
+The label contains the control, so the control can have any `id`. An `aria-describedby` on the control is
+added to the hint and the error; its own `aria-invalid`, `aria-label` or `aria-labelledby` wins. Put only one
+control in a `Field`.
+
+System checks nothing: the application decides what is an error and writes it. After a refused submit, move
+the focus to the first invalid control, so that its error is announced. `required` is announced by screen
+readers but not drawn: say it in `label` or `hint`, in the language of the application.
+
+### `Input`, `Select` and `Textarea`
+
+Native elements: they take native attributes, `className` and `ref`, and are sent with their form. They are as
+wide as their parent, so set the width there. Outside a `Field`, name them with a `label` or `aria-label`.
+
+- `Input` is a box to type in: text, search, email, address, phone, password, number, date or time. It is not
+  for a checkbox, a radio button, a file or a range.
+- `Select` takes `option` children and holds one choice: `multiple` and `size` are not accepted.
+- `Textarea` can be made taller by the user. `rows` sets its first height.
+
+```tsx
+<Select aria-label="Interval" name="interval" defaultValue="hour">
+  <option value="hour">Every hour</option>
+  <option value="day">Every day</option>
+</Select>
+```
 
 ## Theme
 
