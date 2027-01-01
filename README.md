@@ -35,7 +35,7 @@ Each version is an archive attached to a [GitHub release](https://github.com/Mik
 Its address is the exact version:
 
 ```bash
-bun add https://github.com/MikeCorpTrade/System/releases/download/v0.1.0/mikecorptrade-system-0.1.0.tgz
+bun add https://github.com/MikeCorpTrade/System/releases/download/v0.2.0/mikecorptrade-system-0.2.0.tgz
 ```
 
 ## Use it

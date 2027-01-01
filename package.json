@@ -1,6 +1,6 @@
 {
   "name": "@mikecorptrade/system",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "System: a small React 19 UI framework with a tactical HUD look. SVG and CSS, no runtime dependency.",
   "license": "MIT",
