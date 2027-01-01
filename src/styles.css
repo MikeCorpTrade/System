@@ -273,7 +273,7 @@
 }
 
 /* Shared focus ring. */
-:is(.sys-button, .sys-tab, .sys-tab-panel, .sys-table-area):focus-visible {
+:is(.sys-button, .sys-tab, .sys-tab-panel, .sys-table-area, .sys-control):focus-visible {
   outline: 2px solid var(--sys-tone);
   outline-offset: 2px;
 }
@@ -688,6 +688,91 @@
 .sys-table-empty > span {
   position: sticky;
   left: 12px;
+}
+
+/* Field: the label above its control, the hint and the error below. */
+.sys-field,
+.sys-field-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sys-field-hint,
+.sys-field-error {
+  color: var(--sys-text-muted);
+  font-size: 0.8125rem;
+}
+.sys-field-error {
+  color: var(--sys-tone-danger);
+}
+
+/*
+ * Input, Select and Textarea: a box as wide as its parent. Below 16 px, iOS zooms in on focus.
+ * The browser colours an autofilled control itself, text and background together.
+ */
+.sys-control {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  border: var(--sys-stroke) solid var(--sys-line-strong);
+  border-radius: 0;
+  background: var(--sys-surface);
+  color: var(--sys-text);
+  font: inherit;
+  font-size: max(16px, 1rem);
+  appearance: none;
+}
+.sys-control::placeholder {
+  color: var(--sys-text-muted);
+  opacity: 1;
+}
+.sys-control[aria-invalid="true"] {
+  --sys-tone: var(--sys-tone-danger);
+  border-color: var(--sys-tone);
+}
+.sys-control:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.sys-textarea {
+  resize: vertical;
+}
+
+.sys-select {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.sys-select > .sys-control {
+  padding-inline-end: 40px;
+  text-overflow: ellipsis;
+}
+/* The open list has its own background in some browsers. */
+.sys-select :is(option, optgroup) {
+  background: var(--sys-surface);
+  color: var(--sys-text);
+}
+.sys-select-arrow {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 14px;
+  width: 12px;
+  height: 8px;
+  margin-block: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+.sys-control:disabled + .sys-select-arrow {
+  opacity: 0.5;
 }
 
 @media (prefers-reduced-motion: no-preference) {

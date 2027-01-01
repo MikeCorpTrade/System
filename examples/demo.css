@@ -42,13 +42,8 @@ h3 {
   gap: 16px;
   align-items: center;
 }
-.toolbar select {
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--sys-line-strong);
-  background: var(--sys-surface);
-  color: inherit;
-  font: inherit;
+.settings {
+  align-items: end;
 }
 .grid {
   display: grid;
@@ -62,8 +57,7 @@ h3 {
 a {
   color: inherit;
 }
-a:focus-visible,
-select:focus-visible {
+a:focus-visible {
   outline: 2px solid var(--sys-tone-info);
   outline-offset: 2px;
 }
@@ -86,4 +80,12 @@ select:focus-visible {
 .screen {
   min-height: 200px;
   margin-top: 16px;
+}
+.form {
+  display: grid;
+  gap: 24px;
+}
+.sent {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
