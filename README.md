@@ -10,7 +10,7 @@ A small React 19 UI framework with a tactical HUD look. SVG and CSS, no runtime 
 | ------------ | ----------------------------------------------------- | --------- |
 | 1 Foundation | Tokens, `Frame`                                       | Available |
 | 2 Actions    | `Button`, `IconButton`, `Tabs`                        | Available |
-| 3 Data       | `Panel`, `List`, `Table`, `Stat`, `Progress`, `Badge` | Planned   |
+| 3 Data       | `Panel`, `List`, `Table`, `Stat`, `Progress`, `Badge` | Available |
 | 4 Forms      | `Field`, `Input`, `Select`, `Textarea`                | Planned   |
 
 The long-term goal is a complete framework, built step by step from real needs.
@@ -121,6 +121,62 @@ One view at a time. The application owns `value`. Arrows, Home and End move to a
 ```
 
 Only the selected view is mounted. For a change of address, use links instead.
+
+### `Panel`
+
+An everyday block, with the border of a `corners` frame and shorter corners. Keep `Frame` for the one or two
+key blocks of a screen.
+
+| Prop       | Values                                                            | Default |
+| ---------- | ----------------------------------------------------------------- | ------- |
+| `emphasis` | `none`, `active` (light tint), `muted` (grey border, softer text) | `none`  |
+| `tone`     | Same as `Frame`                                                   | `info`  |
+| `padding`  | `sm` (12 px), `md` (20 px), `lg` (28 px)                          | `md`    |
+| `as`       | Same as `Frame`                                                   | `div`   |
+
+### `Stat` and `Progress`
+
+```tsx
+<Stat label="Temperature" value={reading && `${reading} °C`} empty="No reading yet" />
+<Progress label="Level 4" value={60} valueText="240 / 400 points" />
+```
+
+The application formats the values. A missing value (`null`, `undefined`, `NaN`) shows the `empty` text and
+never 0; a real 0 is shown. `Progress` takes a share from 0 to 100 and clamps what is outside. `hideLabel`
+hides the text above the bar, but the name is still announced.
+
+### `List`
+
+```tsx
+<List aria-label="Maintenance">
+  <ListItem title="Clean the sensor" detail="Every morning" value="+20 points" />
+  <ListItem title="Empty the gauge" state="done" stateLabel="Done" />
+</List>
+```
+
+`leading` and `actions` take icons or buttons. `state` is `active`, `done` or `locked`, and always needs its
+word in `stateLabel`: colour alone is not enough.
+
+### `Table`
+
+```tsx
+<Table
+  caption="Weekly readings"
+  columns={[
+    { key: "day", header: "Day", cell: (r) => r.day },
+    { key: "high", header: "High", numeric: true, cell: (r) => `${r.high} °C` },
+  ]}
+  rows={readings}
+  rowKey={(r) => r.day}
+  empty="No reading yet."
+/>
+```
+
+The first column names each row. A table that is too wide scrolls on its own, never the page.
+
+### `Badge`
+
+A short word, such as a status, in a small octagon of one of the four tones.
 
 ## Theme
 
