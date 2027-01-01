@@ -9,7 +9,7 @@ A small React 19 UI framework with a tactical HUD look. SVG and CSS, no runtime 
 | Lot          | Components                                            | Status    |
 | ------------ | ----------------------------------------------------- | --------- |
 | 1 Foundation | Tokens, `Frame`                                       | Available |
-| 2 Actions    | `Button`, `IconButton`, `Tabs`                        | Planned   |
+| 2 Actions    | `Button`, `IconButton`, `Tabs`                        | Available |
 | 3 Data       | `Panel`, `List`, `Table`, `Stat`, `Progress`, `Badge` | Planned   |
 | 4 Forms      | `Field`, `Input`, `Select`, `Textarea`                | Planned   |
 
@@ -37,7 +37,7 @@ import "@mikecorptrade/system/styles.css";
 
 export function Page() {
   return (
-    <Frame variant="corners" tone="arcane" animate>
+    <Frame variant="corners" tone="reward" animate>
       Content
     </Frame>
   );
@@ -58,7 +58,7 @@ It adds no padding. A frame lower than about 80 px needs a smaller `--sys-corner
 | Prop      | Values                                                                        | Default   |
 | --------- | ----------------------------------------------------------------------------- | --------- |
 | `variant` | `corners`, `octagon`, `lines`                                                 | `corners` |
-| `tone`    | `info`, `arcane`, `reward`, `success`, `danger`                               | `info`    |
+| `tone`    | `info`, `reward`, `success`, `danger`                                         | `info`    |
 | `fill`    | Puts the content on a tint of the border colour                               | `false`   |
 | `animate` | `true` draws the frame once, when it mounts; `page` also fades its content in | `false`   |
 | `as`      | `div`, `section`, `article`, `aside`                                          | `div`     |
@@ -79,6 +79,48 @@ Set the pause to `0ms` for a faster page. Only child elements fade, not bare tex
 from the start, even before it is visible.
 
 It also accepts `className`, `ref` and native attributes.
+
+### `Button`
+
+A native button that never submits a form unless `type="submit"` is set.
+
+| Prop      | Values                                         | Default   |
+| --------- | ---------------------------------------------- | --------- |
+| `variant` | `primary`, `outline`, `ghost`, `danger`        | `outline` |
+| `size`    | `sm` (32 px), `md` (44 px), `lg` (52 px)       | `md`      |
+| `tone`    | Same as `Frame`; `danger` keeps its own colour | `info`    |
+| `loading` | Blocks clicks, keeps the label and the focus   | `false`   |
+
+Every button is a thin line around small capitals, without glow; `primary` adds a light tint. Use one `primary` button per screen, for its main action. To give a link the same look:
+
+```tsx
+<Link to="/next" className={buttonClass({ variant: "outline" })}>
+  Next
+</Link>
+```
+
+### `IconButton`
+
+A 44 px square button. `label` is required: it is the name read by screen readers. It takes the props of
+`Button`, except `size`.
+
+### `Tabs`
+
+One view at a time. The application owns `value`. Arrows, Home and End move to a tab and select it.
+
+```tsx
+<Tabs
+  label="Period"
+  value={period}
+  onValueChange={setPeriod}
+  items={[
+    { value: "day", label: "Day", content: <Day /> },
+    { value: "week", label: "Week", content: <Week />, disabled: true },
+  ]}
+/>
+```
+
+Only the selected view is mounted. For a change of address, use links instead.
 
 ## Theme
 

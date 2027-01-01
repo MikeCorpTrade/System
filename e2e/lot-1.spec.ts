@@ -94,6 +94,7 @@ test("the border never blocks the content", async ({ page }) => {
   const link = page.getByTestId("corners").getByRole("link");
   await link.click();
   await expect(page).toHaveURL(/#top$/);
+  await page.getByTestId("corners").scrollIntoViewIfNeeded();
   const box = await page.getByTestId("corners").boundingBox();
   if (!box) throw new Error("no frame");
   const hit = await page.evaluate(
@@ -124,7 +125,8 @@ test("every tone has its own colour in every theme", async ({ page }) => {
         return line ? getComputedStyle(line).stroke : "";
       }),
     );
-    expect(new Set(tones).size, theme).toBe(5);
+    expect(tones).toHaveLength(4);
+    expect(new Set(tones).size, theme).toBe(4);
     // An undefined variable falls back to the text colour.
     const text = await page.locator(".page").evaluate((el) => getComputedStyle(el).color);
     expect(tones, theme).not.toContain(text);

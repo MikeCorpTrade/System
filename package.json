@@ -22,9 +22,17 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./button": {
+      "types": "./dist/button.d.ts",
+      "default": "./dist/button.js"
+    },
     "./frame": {
       "types": "./dist/frame.d.ts",
       "default": "./dist/frame.js"
+    },
+    "./tabs": {
+      "types": "./dist/tabs.d.ts",
+      "default": "./dist/tabs.js"
     },
     "./styles.css": "./dist/styles.css"
   },
