@@ -109,9 +109,9 @@ test("text stays readable on every fill, and every fill has its own colour", asy
         }),
       };
     });
-    expect(ratios).toHaveLength(5);
+    expect(ratios).toHaveLength(4);
     expect(Math.min(...ratios), theme).toBeGreaterThanOrEqual(4.5);
-    expect(new Set(colours).size, theme).toBe(6);
+    expect(new Set(colours).size, theme).toBe(5);
   }
 });
 

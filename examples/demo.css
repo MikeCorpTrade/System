@@ -1,6 +1,7 @@
 /* Page layout. None of this ships with System. */
 body {
   margin: 0;
+  font-size: 0.9375rem;
   font-family: system-ui, sans-serif;
 }
 .page {
@@ -16,14 +17,21 @@ main {
 h1,
 h2,
 h3 {
-  letter-spacing: 0.04em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: 1.5rem;
 }
 h2 {
-  margin-top: 40px;
-  font-size: 1.1rem;
+  margin-top: 48px;
+  color: var(--sys-text-muted);
+  font-size: 0.8125rem;
 }
 h3 {
   margin: 0;
+  font-size: 0.9375rem;
 }
 .muted {
   color: var(--sys-text-muted);
@@ -34,10 +42,12 @@ h3 {
   gap: 16px;
   align-items: center;
 }
-.toolbar select,
-.toolbar button {
+.toolbar select {
   min-height: 44px;
   padding: 0 12px;
+  border: 1px solid var(--sys-line-strong);
+  background: var(--sys-surface);
+  color: inherit;
   font: inherit;
 }
 .grid {
@@ -53,7 +63,6 @@ a {
   color: inherit;
 }
 a:focus-visible,
-button:focus-visible,
 select:focus-visible {
   outline: 2px solid var(--sys-tone-info);
   outline-offset: 2px;
@@ -70,8 +79,9 @@ select:focus-visible {
   align-items: center;
   min-height: 44px;
 }
-[aria-current="page"] {
-  outline: 1px solid var(--sys-tone-info);
+.stack {
+  display: grid;
+  gap: 16px;
 }
 .screen {
   min-height: 200px;
