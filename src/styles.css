@@ -271,7 +271,7 @@
 }
 
 /* Shared focus ring. */
-:is(.sys-button, .sys-tab, .sys-tab-panel):focus-visible {
+:is(.sys-button, .sys-tab, .sys-tab-panel, .sys-table-area):focus-visible {
   outline: 2px solid var(--sys-tone);
   outline-offset: 2px;
 }
@@ -388,6 +388,245 @@
   padding-block: var(--sys-pad-md);
 }
 
+/* Small capitals that name a value. */
+.sys-label,
+.sys-table thead th,
+.sys-table caption {
+  color: var(--sys-text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sys-pad-sm {
+  padding: var(--sys-pad-sm);
+}
+.sys-pad-md {
+  padding: var(--sys-pad-md);
+}
+.sys-pad-lg {
+  padding: var(--sys-pad-lg);
+}
+
+/* Panel: the quiet block. Only an active one has a colour. */
+.sys-panel {
+  box-sizing: border-box;
+  min-width: 0;
+  border: var(--sys-stroke) solid var(--sys-line);
+  overflow-wrap: anywhere;
+}
+.sys-panel-active {
+  border-color: color-mix(in oklab, var(--sys-tone) 60%, var(--sys-surface));
+  background: color-mix(in oklab, var(--sys-tone) var(--sys-fill), var(--sys-surface));
+}
+.sys-panel-muted {
+  border-style: dashed;
+  color: var(--sys-text-muted);
+}
+
+/* Badge. */
+.sys-badge {
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 2px 8px;
+  border: var(--sys-stroke) solid color-mix(in oklab, var(--sys-tone) 60%, var(--sys-surface));
+  color: var(--sys-tone);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+/* Stat. */
+.sys-stat {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sys-stat-value {
+  color: var(--sys-tone);
+  font-size: 1.625rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.sys-stat:not([class*="sys-tone-"]) > .sys-stat-value {
+  color: inherit;
+}
+.sys-stat-empty {
+  color: var(--sys-text-muted);
+  line-height: 1.95;
+}
+.sys-stat-note {
+  color: var(--sys-text-muted);
+  font-size: 0.8125rem;
+}
+
+/* Progress: a flat bar; its track is a stronger line, so that an empty bar is still visible. */
+.sys-progress {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.sys-progress-text {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  align-items: baseline;
+}
+.sys-progress-value {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.sys-progress-bar {
+  height: 4px;
+  background: color-mix(in oklab, var(--sys-tone) 18%, var(--sys-surface));
+}
+.sys-progress-sm {
+  height: 2px;
+}
+.sys-progress-lg {
+  height: 8px;
+}
+.sys-progress-bar > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sys-progress-bar rect {
+  fill: var(--sys-tone);
+}
+
+/* List: thin separators, no boxes. */
+.sys-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block: var(--sys-stroke) solid var(--sys-line);
+}
+.sys-item {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 12px 4px;
+}
+.sys-item + .sys-item {
+  border-top: var(--sys-stroke) solid var(--sys-line);
+}
+.sys-item-side {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  justify-content: center;
+  min-width: 44px;
+}
+.sys-item-leading {
+  margin-right: 16px;
+}
+.sys-item-actions {
+  margin-left: 12px;
+}
+.sys-item-body {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sys-item-detail,
+.sys-item-state {
+  margin-top: 4px;
+  color: var(--sys-text-muted);
+  font-size: 0.8125rem;
+}
+.sys-item-state {
+  font-weight: 500;
+}
+.sys-item-value {
+  flex: 0 1 auto;
+  max-width: 40%;
+  margin-left: 16px;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.sys-item-active > .sys-item-body > .sys-item-state {
+  color: var(--sys-tone-info);
+}
+.sys-item-done > .sys-item-body > .sys-item-state {
+  color: var(--sys-tone-success);
+}
+.sys-item:is(.sys-item-done, .sys-item-locked) {
+  color: var(--sys-text-muted);
+}
+
+/* On a narrow screen the value goes under the text, which keeps the width. */
+@media (max-width: 479px) {
+  .sys-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+  }
+  .sys-item-leading {
+    grid-row: 1 / span 2;
+  }
+  .sys-item-body {
+    grid-column: 2;
+  }
+  .sys-item-value {
+    grid-column: 2;
+    max-width: none;
+    margin: 4px 0 0;
+    text-align: left;
+  }
+  .sys-item-actions {
+    grid-area: 1 / 3 / span 2;
+  }
+}
+
+/* Table: the area scrolls on its own when the table is too wide, never the page. */
+.sys-table-area {
+  overflow-x: auto;
+}
+.sys-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.sys-table caption {
+  padding: 0 12px 12px;
+  text-align: left;
+}
+.sys-table :is(th, td) {
+  padding: 12px;
+  border-block: var(--sys-stroke) solid var(--sys-line);
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+.sys-table thead th {
+  font-weight: 500;
+}
+.sys-table :is(th, td).sys-numeric {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.sys-table .sys-table-empty {
+  padding-block: 24px;
+  color: var(--sys-text-muted);
+  white-space: normal;
+}
+/* The message stays in view when the headings scroll. */
+.sys-table-empty > span {
+  position: sticky;
+  left: 12px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .sys-button,
   .sys-tab {
@@ -399,6 +638,12 @@
 }
 
 @media (forced-colors: active) {
+  .sys-progress-bar {
+    outline: 1px solid CanvasText;
+  }
+  .sys-progress-bar rect {
+    fill: Highlight;
+  }
   .sys-button {
     border-color: ButtonText;
   }

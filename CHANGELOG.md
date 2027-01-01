@@ -11,3 +11,4 @@ Versions follow [Semantic Versioning](https://semver.org). Before 1.0, a minor v
 - `Frame` accepts `fill`, and `animate="page"` for a page change.
 - `Button`, `IconButton` and `buttonClass`, which gives a link the look of a button.
 - `Tabs`, with keyboard navigation.
+- `Panel`, `List`, `ListItem`, `Table`, `Stat`, `Progress` and `Badge`. A missing value is never shown as 0.
