@@ -30,9 +30,17 @@
       "types": "./dist/button.d.ts",
       "default": "./dist/button.js"
     },
+    "./field": {
+      "types": "./dist/field.d.ts",
+      "default": "./dist/field.js"
+    },
     "./frame": {
       "types": "./dist/frame.d.ts",
       "default": "./dist/frame.js"
+    },
+    "./input": {
+      "types": "./dist/input.d.ts",
+      "default": "./dist/input.js"
     },
     "./list": {
       "types": "./dist/list.d.ts",
@@ -46,6 +54,10 @@
       "types": "./dist/progress.d.ts",
       "default": "./dist/progress.js"
     },
+    "./select": {
+      "types": "./dist/select.d.ts",
+      "default": "./dist/select.js"
+    },
     "./stat": {
       "types": "./dist/stat.d.ts",
       "default": "./dist/stat.js"
@@ -57,6 +69,10 @@
     "./tabs": {
       "types": "./dist/tabs.d.ts",
       "default": "./dist/tabs.js"
+    },
+    "./textarea": {
+      "types": "./dist/textarea.d.ts",
+      "default": "./dist/textarea.js"
     },
     "./styles.css": "./dist/styles.css"
   },

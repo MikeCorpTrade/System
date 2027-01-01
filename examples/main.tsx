@@ -3,8 +3,10 @@ import { createRoot } from "react-dom/client";
 import {
   Button,
   buttonClass,
+  Field,
   Frame,
   IconButton,
+  Select,
   Tabs,
   type ButtonSize,
   type ButtonVariant,
@@ -12,6 +14,7 @@ import {
   type Tone,
 } from "../src/index.ts";
 import { DataSections } from "./data.tsx";
+import { FormSection } from "./forms.tsx";
 import "../src/styles.css";
 import "./demo.css";
 
@@ -36,20 +39,19 @@ function Demo() {
       <main>
         <h1>System</h1>
         <p className="muted">
-          Lot 1: tokens and Frame. Lot 2: Button, IconButton and Tabs. Lot 3: data.
+          Lot 1: tokens and Frame. Lot 2: Button, IconButton and Tabs. Lot 3: data. Lot 4: forms.
         </p>
-        <div className="toolbar">
-          <label>
-            Theme{" "}
-            <select
+        <div className="toolbar settings">
+          <Field label="Theme">
+            <Select
               value={theme}
               onChange={(e) => setTheme(THEMES.find((t) => t === e.target.value) ?? "neon")}
             >
               {THEMES.map((t) => (
                 <option key={t}>{t}</option>
               ))}
-            </select>
-          </label>
+            </Select>
+          </Field>
           <Button onClick={() => setRun(run + 1)}>Replay entrances</Button>
           <label className="check">
             <input type="checkbox" checked={fill} onChange={(e) => setFill(e.target.checked)} />
@@ -156,6 +158,8 @@ function Demo() {
         />
 
         <DataSections />
+
+        <FormSection />
 
         <h2>Frame: variants</h2>
         <div className="grid" key={run}>
