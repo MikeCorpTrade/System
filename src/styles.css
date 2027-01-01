@@ -276,10 +276,9 @@
   outline-offset: 2px;
 }
 
-/* Button: one element, so that a link can take the same look. ::before draws the corners or the fill. */
+/* Button: one element, so that a link can take the same look. A thin line, a light tint, no glow. */
 .sys-button {
-  position: relative;
-  isolation: isolate;
+  --sys-tint: 0%;
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -289,35 +288,30 @@
   margin: 0;
   border: var(--sys-stroke) solid transparent;
   border-radius: 0;
-  background: transparent;
+  background: color-mix(in oklab, var(--sys-tone) var(--sys-tint), transparent);
   color: var(--sys-tone);
   font: inherit;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-align: center;
   text-decoration: none;
+  text-transform: uppercase;
   cursor: pointer;
-}
-.sys-button::before {
-  position: absolute;
-  inset: calc(var(--sys-stroke) * -1);
-  z-index: -1;
-  color: var(--sys-tone);
-  pointer-events: none;
 }
 .sys-button-sm {
   min-height: 32px;
-  padding: 4px 12px;
-  font-size: 0.875rem;
+  padding: 4px 16px;
+  font-size: 0.75rem;
 }
 .sys-button-md {
   min-height: 44px;
-  padding: 8px 20px;
+  padding: 8px 28px;
+  font-size: 0.8125rem;
 }
 .sys-button-lg {
   min-height: 52px;
-  padding: 10px 28px;
-  font-size: 1.125rem;
+  padding: 10px 36px;
+  font-size: 0.875rem;
 }
 .sys-button-icon {
   flex: none;
@@ -331,39 +325,25 @@
 }
 
 .sys-button-primary {
-  color: var(--sys-surface);
+  --sys-tint: 14%;
+  /* Closer to the text colour, to stay readable on the tint. */
+  color: color-mix(in oklab, var(--sys-tone) 75%, var(--sys-text));
 }
-.sys-button-primary::before {
-  content: "";
-  background: currentColor;
-}
-.sys-button:is(.sys-button-outline, .sys-button-danger) {
+.sys-button:not(.sys-button-ghost) {
   border-color: color-mix(in oklab, var(--sys-tone) 60%, var(--sys-surface));
 }
-.sys-button:is(.sys-button-outline, .sys-button-danger)::before {
-  content: "";
-  border: var(--sys-corner-stroke) solid currentColor;
-  /* Only an 8 px square of the border shows at each corner. */
-  mask:
-    linear-gradient(#000 0 0) 0 0 / 8px 8px no-repeat,
-    linear-gradient(#000 0 0) 100% 0 / 8px 8px no-repeat,
-    linear-gradient(#000 0 0) 100% 100% / 8px 8px no-repeat,
-    linear-gradient(#000 0 0) 0 100% / 8px 8px no-repeat;
-}
-
 .sys-button:is(:disabled, [aria-disabled="true"]) {
   opacity: 0.5;
   cursor: not-allowed;
 }
-.sys-button:not(:disabled, [aria-disabled="true"], .sys-button-primary):is(:hover, :active) {
-  background: color-mix(in oklab, var(--sys-tone) var(--sys-fill), transparent);
+.sys-button:not(:disabled, [aria-disabled="true"]):is(:hover, :active) {
+  --sys-tint: 8%;
 }
-.sys-button-primary:not(:disabled, [aria-disabled="true"]):is(:hover, :active)::before {
-  color: color-mix(in oklab, var(--sys-tone) 88%, var(--sys-surface));
+.sys-button-primary:not(:disabled, [aria-disabled="true"]):is(:hover, :active) {
+  --sys-tint: 22%;
 }
-.sys-button:not(:disabled, [aria-disabled="true"], .sys-button-primary):is(:hover, :focus-visible),
-.sys-button-primary:not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible)::before {
-  filter: var(--sys-glow);
+.sys-button:not(.sys-button-ghost, :disabled, [aria-disabled="true"]):is(:hover, :active) {
+  border-color: var(--sys-tone);
 }
 
 /* Tabs: the list scrolls on its own when it is too wide, never the page. */
@@ -378,13 +358,15 @@
   margin: 0;
   padding: 8px 20px;
   border: 0;
-  border-bottom: 2px solid transparent;
+  border-bottom: var(--sys-stroke) solid transparent;
   border-radius: 0;
   background: transparent;
   color: var(--sys-text-muted);
   font: inherit;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
 }
 /* The scrolling list would clip an outer ring. */
@@ -411,6 +393,7 @@
   .sys-tab {
     transition:
       background-color var(--sys-fast),
+      border-color var(--sys-fast),
       color var(--sys-fast);
   }
 }

@@ -26,7 +26,6 @@ const contrast = (page: Page, name: string) =>
     back(document.querySelector(".page"));
     back(el.closest(".sys-frame")?.querySelector(".sys-frame-fill") ?? null);
     back(el);
-    back(el, "::before");
     const behind = light();
     paint(getComputedStyle(el).color);
     const [a, b] = [behind, light()].sort((x, y) => y - x) as [number, number];
@@ -47,22 +46,24 @@ test("labels are readable in every theme, also under the pointer", async ({ page
   }
 });
 
-test("only neon glows under the pointer, and never a disabled button", async ({ page }) => {
+test("a button is a thin line and a light tint: no glow and no solid block", async ({ page }) => {
   await page.goto("/");
-  const glow = (name: string) =>
-    button(page, name).evaluate((el) =>
-      [getComputedStyle(el).filter, getComputedStyle(el, "::before").filter].some(
-        (f) => f !== "none",
-      ),
-    );
   for (const theme of THEMES) {
     await page.getByLabel("Theme").selectOption(theme);
     for (const look of LOOKS) {
       await button(page, look).hover();
-      expect(await glow(look), `${theme} ${look}`).toBe(theme === "neon");
+      const style = await button(page, look).evaluate((el) => {
+        const { filter, boxShadow, borderTopWidth, backgroundColor } = getComputedStyle(el);
+        const alpha = Number(/\/ ([\d.]+)\)$/.exec(backgroundColor)?.[1] ?? 1);
+        return { filter, boxShadow, borderTopWidth, light: alpha <= 0.25 };
+      });
+      expect(style, `${theme} ${look}`).toEqual({
+        filter: "none",
+        boxShadow: "none",
+        borderTopWidth: "1px",
+        light: true,
+      });
     }
-    await button(page, "disabled").hover({ force: true });
-    expect(await glow("disabled")).toBe(false);
   }
 });
 

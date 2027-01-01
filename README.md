@@ -91,7 +91,7 @@ A native button that never submits a form unless `type="submit"` is set.
 | `tone`    | Same as `Frame`; `danger` keeps its own colour | `info`    |
 | `loading` | Blocks clicks, keeps the label and the focus   | `false`   |
 
-Use one `primary` button per screen, for its main action. To give a link the same look:
+Every button is a thin line around small capitals, without glow; `primary` adds a light tint. Use one `primary` button per screen, for its main action. To give a link the same look:
 
 ```tsx
 <Link to="/next" className={buttonClass({ variant: "outline" })}>
