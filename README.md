@@ -29,6 +29,15 @@ bun run dev
 
 Open the address shown in the terminal.
 
+## Install it
+
+Each version is an archive attached to a [GitHub release](https://github.com/MikeCorpTrade/System/releases).
+Its address is the exact version:
+
+```bash
+bun add https://github.com/MikeCorpTrade/System/releases/download/v0.1.0/mikecorptrade-system-0.1.0.tgz
+```
+
 ## Use it
 
 ```tsx
