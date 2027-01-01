@@ -145,7 +145,10 @@ test("only neon glows, and no page has a pattern", async ({ page }) => {
       );
       return {
         glows: styles.filter((s) => s.filter !== "none" || s.boxShadow !== "none").length,
-        images: styles.filter((s) => s.backgroundImage !== "none").length,
+        // Form controls draw their marks as backgrounds: forms.spec.ts checks that they are only lines.
+        images: [...document.querySelectorAll("body, .page, .page *:not(.sys-control)")].filter(
+          (el) => getComputedStyle(el).backgroundImage !== "none",
+        ).length,
       };
     });
     expect(glows > 0, theme).toBe(theme === "neon");

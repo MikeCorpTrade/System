@@ -91,18 +91,52 @@ test("text, borders and errors are visible in the three themes", async ({ page }
   }
 });
 
-test("controls are flat 1 px boxes, 44 px high, with 16 px text", async ({ page }) => {
+test("controls are flat, between two 1 px lines, 44 px high, with 16 px text", async ({ page }) => {
   await refuse(page);
   for (const name of FIELDS) {
     const control = page.getByLabel(name);
     const look = await control.evaluate((el) => {
       const s = getComputedStyle(el);
-      return [s.borderTopWidth, s.borderTopLeftRadius, s.boxShadow, s.filter, s.fontSize];
+      return [
+        s.borderTopWidth,
+        s.borderBottomWidth,
+        s.borderLeftWidth,
+        s.borderRightWidth,
+        s.borderTopLeftRadius,
+        s.boxShadow,
+        s.filter,
+        s.fontSize,
+      ];
     });
-    expect(look, name).toEqual(["1px", "0px", "none", "none", "16px"]);
+    expect(look, name).toEqual(["1px", "1px", "0px", "0px", "0px", "none", "none", "16px"]);
+    // The only backgrounds are the marks at the ends of the lines, never a pattern.
+    const marks = await control.evaluate((el) => {
+      const s = getComputedStyle(el);
+      return [s.backgroundSize, s.backgroundRepeat];
+    });
+    expect(new Set(marks[0]?.split(", ")), name).toEqual(new Set(["18px 1px"]));
+    expect(new Set(marks[1]?.split(", ")), name).toEqual(new Set(["no-repeat"]));
     const height = (await control.boundingBox())?.height;
     if (name === "Notes") expect(height).toBeGreaterThan(60);
     else expect(height, name).toBe(44);
+  }
+});
+
+test("controls have the line of the buttons, lit on hover", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const line = (el: Element) => getComputedStyle(el).borderTopColor;
+  for (const theme of THEMES) {
+    await page.getByLabel("Theme").selectOption(theme);
+    await page.mouse.move(0, 0);
+    const still = await page.getByRole("button", { name: "Send" }).evaluate(line);
+    for (const name of FIELDS)
+      expect(await page.getByLabel(name).evaluate(line), `${theme} ${name}`).toBe(still);
+    await page.getByRole("button", { name: "Send" }).hover();
+    const lit = await page.getByRole("button", { name: "Send" }).evaluate(line);
+    expect(lit).not.toBe(still);
+    await page.getByLabel("Station name").hover();
+    expect(await page.getByLabel("Station name").evaluate(line), theme).toBe(lit);
   }
 });
 
