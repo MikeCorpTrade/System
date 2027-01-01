@@ -12,3 +12,5 @@ Versions follow [Semantic Versioning](https://semver.org). Before 1.0, a minor v
 - `Button`, `IconButton` and `buttonClass`, which gives a link the look of a button.
 - `Tabs`, with keyboard navigation.
 - `Panel`, `List`, `ListItem`, `Table`, `Stat`, `Progress` and `Badge`. A missing value is never shown as 0.
+  `Panel` has the border of a `corners` frame, and the rows of `Table` the lines of a `lines` frame.
+  `Badge` is a small octagon.

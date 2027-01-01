@@ -124,12 +124,12 @@ export function DataSections() {
       <div className="grid">
         <Panel>
           <h3>Default</h3>
-          <p>A plain block with a thin line.</p>
+          <p>A thin outline with marked corners.</p>
         </Panel>
         {TONES.map((tone) => (
           <Panel key={tone} emphasis="active" tone={tone} data-testid={`panel-${tone}`}>
             <h3>Active, {tone}</h3>
-            <p className="muted">A coloured line and a light tint.</p>
+            <p className="muted">The same border on a light tint.</p>
           </Panel>
         ))}
         <Panel emphasis="muted" data-testid="panel-muted">
@@ -143,14 +143,15 @@ export function DataSections() {
         <Stat label="Zero is a value" value={0} note="Shown as 0" />
         <Stat label="Negative" value={-1250} tone="danger" />
         <Stat label="Missing" value={null} />
-        <Stat label="Long value" value="1 234 567 890 123 456 789" tone="reward" />
+        <Stat label="Long value" value="1 234 567 890 123 456 789" />
+        <Stat label="Experience" value="1 240 XP" tone="reward" />
       </div>
 
       <h2>Progress</h2>
       <div className="stack">
         <Progress label="Nothing done" value={0} valueText="0 / 10" />
-        <Progress label="Very small" value={0.6} valueText="0.6 %" tone="success" />
-        <Progress label="Partial" value={37.5} valueText="3 / 8" tone="reward" size="lg" />
+        <Progress label="Very small" value={0.6} valueText="0.6 %" />
+        <Progress label="Partial" value={37.5} valueText="3 / 8" />
         <Progress label="Complete" value={100} valueText="10 / 10" tone="success" size="sm" />
         <Progress label="Missing" value={null} empty="No data yet" />
         <Progress label="Late" value={80} valueText="8 / 10" tone="danger" />

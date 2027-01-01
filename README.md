@@ -124,14 +124,15 @@ Only the selected view is mounted. For a change of address, use links instead.
 
 ### `Panel`
 
-A plain block with a thin line. Keep `Frame` for the one or two key blocks of a screen.
+An everyday block, with the border of a `corners` frame and shorter corners. Keep `Frame` for the one or two
+key blocks of a screen.
 
-| Prop       | Values                                                              | Default |
-| ---------- | ------------------------------------------------------------------- | ------- |
-| `emphasis` | `none`, `active` (coloured line, light tint), `muted` (softer text) | `none`  |
-| `tone`     | Same as `Frame`, for an active panel                                | `info`  |
-| `padding`  | `sm` (12 px), `md` (20 px), `lg` (28 px)                            | `md`    |
-| `as`       | Same as `Frame`                                                     | `div`   |
+| Prop       | Values                                                            | Default |
+| ---------- | ----------------------------------------------------------------- | ------- |
+| `emphasis` | `none`, `active` (light tint), `muted` (grey border, softer text) | `none`  |
+| `tone`     | Same as `Frame`                                                   | `info`  |
+| `padding`  | `sm` (12 px), `md` (20 px), `lg` (28 px)                          | `md`    |
+| `as`       | Same as `Frame`                                                   | `div`   |
 
 ### `Stat` and `Progress`
 
@@ -175,7 +176,7 @@ The first column names each row. A table that is too wide scrolls on its own, ne
 
 ### `Badge`
 
-A short word, such as a status, in one of the four tones.
+A short word, such as a status, in a small octagon of one of the four tones.
 
 ## Theme
 
