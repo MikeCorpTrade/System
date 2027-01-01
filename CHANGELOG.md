@@ -2,7 +2,7 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Before 1.0, a minor version can change the API.
 
-## Unreleased
+## 0.1.0 - 2027-01-01
 
 - Design tokens as `--sys-*` CSS variables, with the `dark`, `light` and `neon` themes and four tones: `info`,
   `reward`, `success` and `danger`.
