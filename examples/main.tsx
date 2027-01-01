@@ -11,6 +11,7 @@ import {
   type FrameVariant,
   type Tone,
 } from "../src/index.ts";
+import { DataSections } from "./data.tsx";
 import "../src/styles.css";
 import "./demo.css";
 
@@ -34,7 +35,9 @@ function Demo() {
     <div className="page" data-sys-theme={theme}>
       <main>
         <h1>System</h1>
-        <p className="muted">Lot 1: tokens and Frame. Lot 2: Button, IconButton and Tabs.</p>
+        <p className="muted">
+          Lot 1: tokens and Frame. Lot 2: Button, IconButton and Tabs. Lot 3: data.
+        </p>
         <div className="toolbar">
           <label>
             Theme{" "}
@@ -151,6 +154,8 @@ function Demo() {
             content: `Content of the ${name.toLowerCase()} tab. Try the arrow keys, Home and End.`,
           }))}
         />
+
+        <DataSections />
 
         <h2>Frame: variants</h2>
         <div className="grid" key={run}>
