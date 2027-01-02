@@ -86,6 +86,19 @@ function Demo() {
           <a href="#screen">A link inside</a>
         </Frame>
 
+        <h2>Dialog entrance</h2>
+        <Frame
+          key={`unroll-${run}`}
+          tone="danger"
+          fill={fill}
+          animate="unroll"
+          className="card"
+          data-testid="unroll"
+        >
+          <h3>Unroll</h3>
+          <p className="muted">A line grows, then opens up and down like a scroll.</p>
+        </Frame>
+
         <h2>Button</h2>
         <Frame fill={fill} className="card stack" data-testid="buttons">
           <div className="toolbar">

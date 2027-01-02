@@ -60,6 +60,12 @@ describe("Frame", () => {
     expect(container.firstChild).toHaveClass("sys-frame-animate", "sys-frame-page");
   });
 
+  it("unrolls without the other entrances", () => {
+    const { container } = render(<Frame animate="unroll">x</Frame>);
+    expect(container.firstChild).toHaveClass("sys-frame-unroll");
+    expect(container.firstChild).not.toHaveClass("sys-frame-animate");
+  });
+
   it("forwards tag, tone, class, attributes and ref", () => {
     const ref = createRef<HTMLElement>();
     render(

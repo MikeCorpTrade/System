@@ -64,7 +64,7 @@ test("text, borders and errors are visible in the three themes", async ({ page }
           text: "placeholder",
           ratio: ratio(behind(el), getComputedStyle(el, "::placeholder").color),
         });
-      const border = (el: Element) => getComputedStyle(el).borderTopColor;
+      const border = (el: Element) => getComputedStyle(el).borderBottomColor;
       const lines = controls.flatMap((el) =>
         // Against the page around the control, and against the inside of the control.
         [el.parentElement, el].map((side) => ({
@@ -91,8 +91,11 @@ test("text, borders and errors are visible in the three themes", async ({ page }
   }
 });
 
-test("controls are flat, between two 1 px lines, 44 px high, with 16 px text", async ({ page }) => {
+test("controls are flat, on one 1 px line, 56 px high in a Field, with 16 px text", async ({
+  page,
+}) => {
   await refuse(page);
+  await page.getByLabel("Station name").blur(); // Its line is thicker while it has the focus.
   for (const name of FIELDS) {
     const control = page.getByLabel(name);
     const look = await control.evaluate((el) => {
@@ -108,7 +111,7 @@ test("controls are flat, between two 1 px lines, 44 px high, with 16 px text", a
         s.fontSize,
       ];
     });
-    expect(look, name).toEqual(["1px", "1px", "0px", "0px", "0px", "none", "none", "16px"]);
+    expect(look, name).toEqual(["0px", "1px", "0px", "0px", "0px", "none", "none", "16px"]);
     // The only backgrounds are the marks at the ends of the lines, never a pattern.
     const marks = await control.evaluate((el) => {
       const s = getComputedStyle(el);
@@ -118,14 +121,14 @@ test("controls are flat, between two 1 px lines, 44 px high, with 16 px text", a
     expect(new Set(marks[1]?.split(", ")), name).toEqual(new Set(["no-repeat"]));
     const height = (await control.boundingBox())?.height;
     if (name === "Notes") expect(height).toBeGreaterThan(60);
-    else expect(height, name).toBe(44);
+    else expect(height, name).toBe(name === "Search stations" ? 44 : 56);
   }
 });
 
 test("controls have the line of the buttons, lit on hover", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const line = (el: Element) => getComputedStyle(el).borderTopColor;
+  const line = (el: Element) => getComputedStyle(el).borderBottomColor;
   for (const theme of THEMES) {
     await page.getByLabel("Theme").selectOption(theme);
     await page.mouse.move(0, 0);
@@ -182,7 +185,12 @@ test("a form can be used with the keyboard alone", async ({ page }) => {
 test("a click on the label or on the arrow reaches the control", async ({ page }) => {
   await page.goto("/");
   const forms = page.getByTestId("forms");
-  await forms.getByText("Station name", { exact: true }).click();
+  // The label lets the click through to the control under it.
+  const label = forms.getByText("Station name", { exact: true });
+  await label.scrollIntoViewIfNeeded();
+  const box = await label.boundingBox();
+  if (!box) throw new Error("no label");
+  await page.mouse.click(box.x + 20, box.y + box.height / 2);
   await expect(page.getByLabel("Station name")).toBeFocused();
   const interval = page.getByLabel("Interval");
   await interval.scrollIntoViewIfNeeded();
@@ -224,7 +232,7 @@ test("forced colours keep borders, the arrow and the error visible", async ({ pa
   for (const name of FIELDS) {
     const border = await page
       .getByLabel(name)
-      .evaluate((el) => getComputedStyle(el).borderTopColor);
+      .evaluate((el) => getComputedStyle(el).borderBottomColor);
     expect(border, name).not.toBe(canvas);
     expect(border, name).not.toBe("rgba(0, 0, 0, 0)");
   }
@@ -234,4 +242,26 @@ test("forced colours keep borders, the arrow and the error visible", async ({ pa
     .first()
     .evaluate((el) => getComputedStyle(el).stroke);
   expect(arrow).not.toBe(canvas);
+});
+
+test("the label takes the place of an empty value, and leaves it to the value", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const email = page.getByLabel("Contact email");
+  const top = async () => {
+    const label = await page.getByTestId("forms").getByText("Contact email").boundingBox();
+    const box = await email.boundingBox();
+    if (!label || !box) throw new Error("not visible");
+    expect(label.y).toBeGreaterThanOrEqual(box.y);
+    return label.y - box.y;
+  };
+  expect(await top()).toBe(12);
+  await email.focus();
+  expect(await top()).toBe(0);
+  expect(await email.evaluate((el) => getComputedStyle(el).boxShadow)).toContain("0px 2px 0px");
+  await email.fill("a@example.com");
+  await email.blur();
+  expect(await top()).toBe(0);
 });

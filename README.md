@@ -64,13 +64,13 @@ With Tailwind CSS 4, import the styles in a layer so that utilities can override
 Decorative border around a key block. It is hidden from assistive technology and never catches clicks.
 It adds no padding. A frame lower than about 80 px needs a smaller `--sys-corner`.
 
-| Prop      | Values                                                                        | Default   |
-| --------- | ----------------------------------------------------------------------------- | --------- |
-| `variant` | `corners`, `octagon`, `lines`                                                 | `corners` |
-| `tone`    | `info`, `reward`, `success`, `danger`                                         | `info`    |
-| `fill`    | Puts the content on a tint of the border colour                               | `false`   |
-| `animate` | `true` draws the frame once, when it mounts; `page` also fades its content in | `false`   |
-| `as`      | `div`, `section`, `article`, `aside`                                          | `div`     |
+| Prop      | Values                                                                                                         | Default   |
+| --------- | -------------------------------------------------------------------------------------------------------------- | --------- |
+| `variant` | `corners`, `octagon`, `lines`                                                                                  | `corners` |
+| `tone`    | `info`, `reward`, `success`, `danger`                                                                          | `info`    |
+| `fill`    | Puts the content on a tint of the border colour                                                                | `false`   |
+| `animate` | `true` draws the frame once, when it mounts; `page` also fades its content in; `unroll` opens it like a scroll | `false`   |
+| `as`      | `div`, `section`, `article`, `aside`                                                                           | `div`     |
 
 To replay the entrance, change the `key` of the frame. For a page change:
 
@@ -86,6 +86,9 @@ outline grows from its centre while the corners and the fill appear, in 250 ms (
 With `page`, the frame waits 600 ms (`--sys-page-pause`), is drawn, then its content fades in for 250 ms.
 Set the pause to `0ms` for a faster page. Only child elements fade, not bare text. The content can be used
 from the start, even before it is visible.
+
+With `unroll`, made for a dialog, a line grows from the centre, then its two edges move apart and uncover the
+content, in 500 ms (`--sys-unroll`). Give the frame a background.
 
 It also accepts `className`, `ref` and native attributes.
 
@@ -197,11 +200,11 @@ A label, one control, and its hint and error. They are linked for screen readers
 </Field>
 ```
 
-| Prop    | Values                                                                        |
-| ------- | ----------------------------------------------------------------------------- |
-| `label` | Required. Shown above the control                                             |
-| `hint`  | Help, shown below the control                                                 |
-| `error` | Text shown below the control, which also gets `aria-invalid` and a red border |
+| Prop    | Values                                                                                                           |
+| ------- | ---------------------------------------------------------------------------------------------------------------- |
+| `label` | Required. Shown inside the control, in place of the value while it is empty. Keep it short: it stays on one line |
+| `hint`  | Help, shown below the control                                                                                    |
+| `error` | Text shown below the control, which also gets `aria-invalid` and a red border                                    |
 
 The label contains the control, so the control can have any `id`. An `aria-describedby` on the control is
 added to the hint and the error; its own `aria-invalid`, `aria-label` or `aria-labelledby` wins. Put only one
