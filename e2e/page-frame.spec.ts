@@ -124,3 +124,34 @@ test("the fill leaves the text readable in forced colours", async ({ page }) => 
   }));
   expect(fill).not.toBe(text);
 });
+
+test("unroll grows a line, then opens up and down in 500 ms", async ({ page }) => {
+  await page.goto("/");
+  const frame = page.getByTestId("unroll");
+  const at = (ms: number) =>
+    frame.evaluate((el, time) => {
+      const all = el.getAnimations({ subtree: true });
+      for (const animation of all) {
+        animation.pause();
+        animation.currentTime = time;
+      }
+      const art = el.querySelector(".sys-frame-art")?.getBoundingClientRect();
+      const box = el.getBoundingClientRect();
+      if (!art) throw new Error("no border");
+      return {
+        count: all.length,
+        height: art.height / box.height,
+        off: Math.abs(art.top + art.height / 2 - box.top - box.height / 2),
+      };
+    }, ms);
+  const line = await at(200);
+  expect(line.count).toBeGreaterThanOrEqual(2);
+  expect(line.height).toBeLessThan(0.1);
+  const half = await at(350);
+  expect(half.height).toBeGreaterThan(0.2);
+  expect(half.height).toBeLessThan(0.8);
+  expect(half.off).toBeLessThan(1);
+  expect((await at(499)).height).toBeGreaterThan(0.95);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await frame.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
+});

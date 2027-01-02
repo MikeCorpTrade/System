@@ -2,6 +2,13 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Before 1.0, a minor version can change the API.
 
+## 0.3.0 - 2027-01-02
+
+- `Frame` accepts `animate="unroll"`: the frame opens up and down like a scroll, for a dialog.
+- `Field` shows its label inside the control, in place of the value while it is empty.
+- `Input`, `Select` and `Textarea` only have a bottom line. They are 56 px high in a `Field`,
+  and the line gets thicker on focus, in place of the ring.
+
 ## 0.2.0 - 2027-01-01
 
 - `Field`, `Input`, `Select` and `Textarea`: native controls with the same look. `Field` links the label,
