@@ -7,7 +7,7 @@ export interface FieldProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   "children" | "dangerouslySetInnerHTML"
 > {
-  /** Name of the control, shown above it. */
+  /** Name of the control, shown inside it: in place of the value while it is empty, then above it. */
   label: ReactNode;
   /** Help, shown below the control. */
   hint?: ReactNode;

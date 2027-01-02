@@ -1,5 +1,5 @@
 import type { Ref, TextareaHTMLAttributes } from "react";
-import { useFieldLinks } from "./control.ts";
+import { useFieldLinks, usePlaceholder } from "./control.ts";
 import { cx } from "./cx.ts";
 
 export interface TextareaProps extends Omit<
@@ -10,11 +10,12 @@ export interface TextareaProps extends Omit<
 }
 
 /** A native text area, which the user can make taller. `rows` sets its first height. */
-export function Textarea({ className, ...props }: TextareaProps) {
+export function Textarea({ placeholder, className, ...props }: TextareaProps) {
   return (
     <textarea
       {...props}
       {...useFieldLinks(props)}
+      placeholder={usePlaceholder(placeholder)}
       className={cx("sys-control sys-textarea sys-tone-info", className)}
     />
   );

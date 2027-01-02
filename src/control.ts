@@ -20,3 +20,12 @@ export function useFieldLinks(own: AriaAttributes): AriaAttributes {
     "aria-invalid": own["aria-invalid"] ?? (field.invalid || undefined),
   };
 }
+
+/**
+ * In a Field, a blank placeholder tells the styles that the control is empty, so that the label can
+ * take the place of the value. A real placeholder is kept, and the label stays above it.
+ */
+export function usePlaceholder(own: string | undefined): string | undefined {
+  const field = useContext(FieldContext);
+  return own || (field ? " " : undefined);
+}

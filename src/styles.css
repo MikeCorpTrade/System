@@ -70,6 +70,7 @@
   --sys-base: 250ms;
   --sys-ease: ease-in;
   --sys-page-pause: 600ms;
+  --sys-unroll: 500ms;
 }
 
 .sys-tone-info {
@@ -243,7 +244,47 @@
   }
 }
 
+/* Unroll: the clip and the border move together, so the content stays still while it is uncovered. */
+@keyframes sys-unroll {
+  from {
+    clip-path: inset(calc(50% - 4px) 50%);
+    animation-timing-function: ease-out;
+  }
+  40% {
+    clip-path: inset(calc(50% - 4px) -8px);
+    animation-timing-function: ease-in-out;
+  }
+  to {
+    clip-path: inset(-8px);
+  }
+}
+@keyframes sys-unroll-art {
+  from,
+  40% {
+    inset-block: calc(50% - 4px);
+    animation-timing-function: ease-in-out;
+  }
+}
+/* The moving border passes in front of the content, unless a fill would hide it. */
+@keyframes sys-unroll-front {
+  from,
+  to {
+    z-index: 1;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .sys-frame-unroll {
+    animation: sys-unroll var(--sys-unroll) backwards;
+  }
+  .sys-frame-unroll > .sys-frame-art {
+    animation: sys-unroll-art var(--sys-unroll) backwards;
+  }
+  .sys-frame-unroll > .sys-frame-art:not(:has(.sys-frame-fill)) {
+    animation:
+      sys-unroll-art var(--sys-unroll) backwards,
+      sys-unroll-front var(--sys-unroll) backwards;
+  }
   .sys-frame-animate {
     --sys-wait: 0ms;
   }
@@ -690,7 +731,7 @@
   left: 12px;
 }
 
-/* Field: the label above its control, the hint and the error below. */
+/* Field: the label inside its control, the hint and the error below. */
 .sys-field,
 .sys-field-main {
   display: grid;
@@ -710,9 +751,9 @@
 }
 
 /*
- * Input, Select and Textarea: as wide as the parent, between the two lines of a `lines` Frame.
- * The border draws the lines and the colour of the marks, the background makes the marks thicker:
- * autofill removes that background, never the lines.
+ * Input, Select and Textarea: as wide as the parent, on the bottom line of a `lines` Frame.
+ * The border draws the line and the colour of the marks, the background makes the marks thicker:
+ * autofill removes that background, never the line.
  * The tone is not inherited: in a danger Panel, a right control would look wrong. Below 16 px, iOS zooms in on focus.
  * The browser colours an autofilled control itself, text and background together.
  */
@@ -729,7 +770,7 @@
   margin: 0;
   padding: 8px 12px;
   border: 0 solid var(--sys-control-line);
-  border-block-width: var(--sys-stroke);
+  border-bottom-width: var(--sys-stroke);
   border-image: linear-gradient(
       90deg,
       var(--sys-tone) var(--sys-control-mark),
@@ -739,8 +780,6 @@
     1 0;
   border-radius: 0;
   background:
-    var(--sys-control-thick) top left,
-    var(--sys-control-thick) top right,
     var(--sys-control-thick) bottom left,
     var(--sys-control-thick) bottom right,
     var(--sys-surface);
@@ -761,12 +800,49 @@
 .sys-control:is([aria-invalid="true"], :hover:not(:disabled)) {
   --sys-control-line: var(--sys-tone);
 }
+/* Focus: a thick bottom line, no box. Forced colours draw the transparent outline. */
+.sys-control:focus-visible {
+  --sys-control-line: var(--sys-tone);
+  outline-color: transparent;
+  box-shadow: 0 2px 0 var(--sys-tone);
+}
+.sys-field-main:has(.sys-control:focus-visible) > .sys-label {
+  color: var(--sys-text);
+}
 .sys-control:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 .sys-textarea {
   resize: vertical;
+}
+
+/* The label sits above the value, and takes its place while the control is empty. */
+.sys-field-main {
+  position: relative;
+}
+.sys-field-main > .sys-label {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  padding: 8px 12px 0;
+  line-height: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.sys-field-main .sys-control {
+  min-height: 56px;
+  padding-top: 25px;
+  padding-bottom: 6px;
+}
+.sys-field-main:has(.sys-control[placeholder=" "]:placeholder-shown:not(:focus)) > .sys-label {
+  transform: translateY(12px);
+}
+/* Long text scrolls under the label. */
+.sys-field-main:has(.sys-textarea:not(:placeholder-shown)) > .sys-label {
+  background: var(--sys-surface);
 }
 
 .sys-select {
@@ -800,6 +876,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .sys-field-main > .sys-label {
+    transition: transform var(--sys-fast);
+  }
   .sys-button,
   .sys-tab {
     transition:

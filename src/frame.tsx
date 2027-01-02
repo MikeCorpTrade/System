@@ -19,9 +19,10 @@ export interface FrameProps extends Omit<HTMLAttributes<HTMLElement>, "dangerous
   fill?: boolean;
   /**
    * Draws the frame once when it mounts; the still frame is always complete. `page` is for a whole
-   * page: after a pause the frame comes first, then its child elements fade in.
+   * page: after a pause the frame comes first, then its child elements fade in. `unroll` is for a
+   * dialog: a line grows from the centre, then opens up and down like a scroll.
    */
-  animate?: boolean | "page";
+  animate?: boolean | "page" | "unroll";
   /** Element rendered around the content. Default: `div`. */
   as?: "div" | "section" | "article" | "aside";
   ref?: Ref<HTMLElement>;
@@ -46,7 +47,7 @@ export function Frame({
       className={cx(
         "sys-frame",
         `sys-tone-${tone}`,
-        animate && "sys-frame-animate",
+        animate && (animate === "unroll" ? "sys-frame-unroll" : "sys-frame-animate"),
         animate === "page" && "sys-frame-page",
         className,
       )}

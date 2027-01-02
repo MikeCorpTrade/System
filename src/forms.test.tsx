@@ -160,3 +160,20 @@ it("does not compile a checkbox or a multiple select", () => {
   // @ts-expect-error Select holds one choice
   expect(<Select multiple />).toBeTruthy();
 });
+
+it("marks an empty control in a Field with a blank placeholder, and keeps a real one", () => {
+  render(
+    <>
+      <Field label="City">
+        <Input />
+      </Field>
+      <Field label="Notes">
+        <Textarea placeholder="Two lines at most" />
+      </Field>
+      <Input aria-label="Search" />
+    </>,
+  );
+  expect(screen.getByLabelText("City")).toHaveAttribute("placeholder", " ");
+  expect(screen.getByLabelText("Notes")).toHaveAttribute("placeholder", "Two lines at most");
+  expect(screen.getByLabelText("Search")).not.toHaveAttribute("placeholder");
+});
