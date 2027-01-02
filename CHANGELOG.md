@@ -2,7 +2,7 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Before 1.0, a minor version can change the API.
 
-## Unreleased
+## 0.3.0 - 2027-01-02
 
 - `Frame` accepts `animate="unroll"`: the frame opens up and down like a scroll, for a dialog.
 - `Field` shows its label inside the control, in place of the value while it is empty.
